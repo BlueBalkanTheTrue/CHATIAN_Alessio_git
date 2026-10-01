@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://b56wam1qexujo"]
+
+[ext_resource type="Script" uid="uid://dq28t01owcdwy" path="res://menu_principal.gd" id="1_0oe1n"]
+
+[sub_resource type="Gradient" id="Gradient_n0due"]
+offsets = PackedFloat32Array(0, 0.9879518, 1)
+colors = PackedColorArray(0.12926969, 0.23953846, 0.31052905, 1, 0.12941177, 0.23921569, 0.30980393, 1, 0.12941177, 0.23921569, 0.30980393, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1eumj"]
+gradient = SubResource("Gradient_n0due")
+
+[sub_resource type="LabelSettings" id="LabelSettings_n0due"]
+font_size = 64
+
+[node name="Menu_Principal" type="Control" unique_id=1928291018]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0oe1n")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1700478509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_1eumj")
+
+[node name="Titre" type="Label" parent="." unique_id=915136970]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.27623457
+anchor_right = 0.5
+anchor_bottom = 0.27623457
+offset_left = -67.0
+offset_right = 67.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "MENU PRINCIPAL"
+label_settings = SubResource("LabelSettings_n0due")
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=175874869]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.0
+offset_top = -1.0
+offset_right = 163.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="StartBtn" type="Button" parent="VBoxContainer" unique_id=1331108642]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "Commencer"
+
+[node name="QuitBtn" type="Button" parent="VBoxContainer" unique_id=2048586664]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "Quitter"
+
+[connection signal="button_down" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_button_down"]
+[connection signal="button_down" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_button_down"]

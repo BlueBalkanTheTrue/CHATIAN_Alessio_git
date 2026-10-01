@@ -13,4 +13,4 @@ func _on_start_btn_button_down() -> void:
 
 
 func _on_quit_btn_button_down() -> void:
-	get_tree().quit() #get_tree() retourne à la racine puis on quitte
+	get_tree().quit() #get_tree() retourne à la racine puis on quittes

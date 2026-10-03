@@ -11,7 +11,7 @@ var nb_jumps = 1
 # Variable pour mémoriser la dernière plateforme solide touchée
 var last_safe_position: Vector2
 
-@onready var sprite = $Sprite2D
+@onready var sprite = $SpritePerso
 
 
 func _physics_process(delta: float) -> void:
@@ -53,4 +53,5 @@ func respawn_on_last_platform() -> void:
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
-	body.respawn_on_last_platform()
+	if body.name == "Player":
+		body.respawn_on_last_platform()

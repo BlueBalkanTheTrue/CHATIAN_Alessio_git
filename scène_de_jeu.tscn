@@ -79,7 +79,7 @@ shape = SubResource("RectangleShape2D_8ksl6")
 debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 
 [node name="Platform2" type="StaticBody2D" parent="." unique_id=561420968]
-position = Vector2(455, 401)
+position = Vector2(430, 10.0000305)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -96,7 +96,7 @@ shape = SubResource("RectangleShape2D_8ksl6")
 debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 
 [node name="Platform3" type="StaticBody2D" parent="." unique_id=1850098633]
-position = Vector2(761, 295.00003)
+position = Vector2(737.99994, 537)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -113,7 +113,7 @@ shape = SubResource("RectangleShape2D_8ksl6")
 debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 
 [node name="Platform4" type="StaticBody2D" parent="." unique_id=1805183646]
-position = Vector2(962.99994, 169.00003)
+position = Vector2(1002.99994, 35.000015)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -141,8 +141,8 @@ shape = SubResource("RectangleShape2D_00xqi")
 [node name="Zone vide ciel" type="Area2D" parent="." unique_id=501888415]
 position = Vector2(596, -249.99988)
 scale = Vector2(90.100586, 24.832258)
-collision_layer = 2
-collision_mask = 2
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("3_k6mny")
 metadata/_edit_group_ = true
 

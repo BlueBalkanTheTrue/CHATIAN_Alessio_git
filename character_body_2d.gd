@@ -80,7 +80,7 @@ func switch_gravity():
 		
 		sprite.flip_v = gravity_sign < 0 # Inversement sprite
 		
-		# inverse pour godot que le ciel deviens le sol et en vice versa
+		# inverse pour godot pour que le ciel devienne le sol et en vice versa
 		up_direction = Vector2.UP * gravity_sign 
 		await get_tree().create_timer(1).timeout
 		gravitySwitchPressed = false # Ne plus lock le changement de gravité

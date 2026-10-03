@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 # Gravity variables
 var gravitySwitchPressed = false
+var shift_was_pressed = false
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var gravity_sign = 1.0 # 1 pour normale, -1 pour inversée
 
@@ -9,44 +10,47 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 #Nombre de saut maximum que peut effectuer le personnage 
 const MAX_JUMP = 3
+const MAX_CHANGE_GRAVITY = 1
 
 #Variable pour compter le nombre de saut qu'effectue le personnage
 var nb_jumps = 1
+#Variable pour compter le nombre de changement de gravité
+var nb_change_gravity = 1
+
 # Variable pour retourner au début du niveau à la chute.
 var last_safe_position:= Vector2(0.0 , 100.0)
 
 @onready var sprite = $SpritePerso
 
 func _physics_process(delta: float) -> void:
-	# gravity_sign design la gravity maintenent donc plus de get_gravity
-	# Add the gravity.
+	# Gravité
 	velocity.y += gravity * gravity_sign * delta
 	
 	if is_on_floor():
-		# Réinitialiser la possibilité du x saut quand on touche le sol
 		nb_jumps = 1
-		gravitySwitchPressed = false
 		
-	# Lock le changement de gravité quand le joueur n'est pas sur le sol
-	if Input.is_key_pressed(KEY_SHIFT):
-		if not gravitySwitchPressed:
-			switch_gravity()
+	# Détecter uniquement le moment où Shift est pressé
+	var shift_pressed = Input.is_key_pressed(KEY_SHIFT)
+
+	if shift_pressed and not shift_was_pressed and not gravitySwitchPressed:
+		switch_gravity()
+		
+
+	shift_was_pressed = shift_pressed
 			
-			
-	# Handle jump.
+	# Handle jump
 	if Input.is_action_just_pressed("ui_accept"):
 		if is_on_floor():
 			velocity.y = JUMP_VELOCITY * gravity_sign
-		elif (nb_jumps <MAX_JUMP):
-			# x saut en l'air
+		elif nb_jumps < MAX_JUMP:
 			velocity.y = JUMP_VELOCITY * gravity_sign
-			nb_jumps +=1
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
+			nb_jumps += 1
+
+	# Déplacement
 	var direction := Input.get_axis("ui_left", "ui_right")
+	
 	if direction:
 		velocity.x = direction * SPEED
-		# Inverse le sprite selon si on va à gauche (-1) ou à droite (1)
 		sprite.flip_h = direction < 0
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -75,5 +79,6 @@ func switch_gravity():
 		
 		# inverse pour godot que le ciel deviens le sol et en vice versa
 		up_direction = Vector2.UP * gravity_sign 
-		await get_tree().create_timer(5).timeout
+		await get_tree().create_timer(1).timeout
 		gravitySwitchPressed = false # Ne plus lock le changement de gravité
+		

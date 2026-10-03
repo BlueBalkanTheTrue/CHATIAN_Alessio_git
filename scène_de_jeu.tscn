@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://dv8kp7k43vwj"]
+
+[ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
+[ext_resource type="Texture2D" uid="uid://qglllyijoq7n" path="res://icon.svg" id="1_vwegr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eumj"]
+size = Vector2(72.80821, 100.33156)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1eumj"]
+
+[sub_resource type="Gradient" id="Gradient_crqwh"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s3cyo"]
+gradient = SubResource("Gradient_crqwh")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ksl6"]
+size = Vector2(268.9458, 24.713066)
+
+[node name="scène de jeu" type="Node2D" unique_id=1977573018]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=458666525]
+script = ExtResource("1_crqwh")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2108172516]
+position = Vector2(196, 198)
+texture = ExtResource("1_vwegr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2124196506]
+position = Vector2(196.00002, 198.5873)
+scale = Vector2(1.7691653, 1.2874771)
+shape = SubResource("RectangleShape2D_1eumj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=362960727]
+position = Vector2(176.99998, 291)
+scale = Vector2(0.9424291, 37.61604)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1409588046]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=995805805]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=561420968]
+position = Vector2(455, 401)
+scale = Vector2(0.9424291, 37.61604)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2" unique_id=431711009]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1336716205]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1850098633]
+position = Vector2(761, 295.00003)
+scale = Vector2(0.9424291, 37.61604)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3" unique_id=2019508301]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1902039318]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=1805183646]
+position = Vector2(962.99994, 169.00003)
+scale = Vector2(0.9424291, 37.61604)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4" unique_id=1125600357]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1061315532]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)

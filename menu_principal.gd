@@ -1,15 +1,15 @@
 extends Control
-#@onready var first_level = preload("level")
+@onready var scene_jeu = preload("res://scène_de_jeu.tscn")
 
 func _on_start_btn_button_down() -> void:
 	pass
 	#Pour ajouter un délai d'une seconde après avoir appuyé 
 	#(pour permettre des animations/sons)
-	#await get_tree().create_timer(1).timeout  
+	await get_tree().create_timer(1).timeout  
 
 	#Permet de charger une scène déjà preload 
 	#(grâce à la variable onready au dessus)
-	#get_tree().change_scene_to_packed(first_level)
+	get_tree().change_scene_to_packed(scene_jeu)
 
 
 func _on_quit_btn_button_down() -> void:

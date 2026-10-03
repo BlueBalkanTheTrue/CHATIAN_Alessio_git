@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b56wam1qexujo"]
 
 [ext_resource type="Script" uid="uid://dq28t01owcdwy" path="res://menu_principal.gd" id="1_0oe1n"]
+[ext_resource type="Texture2D" uid="uid://qglllyijoq7n" path="res://icon.svg" id="2_ba235"]
 
 [sub_resource type="Gradient" id="Gradient_n0due"]
 offsets = PackedFloat32Array(0, 0.9879518, 1)
@@ -71,6 +72,10 @@ layout_mode = 2
 size_flags_vertical = 8
 theme_override_font_sizes/font_size = 32
 text = "Quitter"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1398752213]
+position = Vector2(100, 100)
+texture = ExtResource("2_ba235")
 
 [connection signal="button_down" from="VBoxContainer/StartBtn" to="." method="_on_start_btn_button_down"]
 [connection signal="button_down" from="VBoxContainer/QuitBtn" to="." method="_on_quit_btn_button_down"]

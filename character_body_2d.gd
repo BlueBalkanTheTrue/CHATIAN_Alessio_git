@@ -1,0 +1,42 @@
+extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -400.0
+#Nombre de saut maximum que peut effectuer le personnage 
+const MAX_JUMP = 3
+
+#Variable pour compter le nombre de saut qu'effectue le personnage
+var nb_jumps = 1
+
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	else:
+		# Réinitialiser la possibilité du x saut quand on touche le sol
+		nb_jumps = 1
+
+	# Handle jump.
+	if Input.is_action_just_pressed("ui_accept"):
+		if is_on_floor():
+			velocity.y = JUMP_VELOCITY
+		elif (nb_jumps <MAX_JUMP):
+			# x saut en l'air
+			velocity.y = JUMP_VELOCITY
+			nb_jumps +=1
+			
+			
+			
+	
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis("ui_left", "ui_right")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	move_and_slide()

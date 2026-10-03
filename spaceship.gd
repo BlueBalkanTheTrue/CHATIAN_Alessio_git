@@ -12,12 +12,14 @@ func _process(delta: float) -> void:
 
 
 func _on_zone_vide_ciel_body_entered(body: Node2D) -> void:
-	# Le vaisseau redescend
-	direction = 1.0
-	sprite.flip_v = true
+	if (body == self):
+		# Le vaisseau redescend
+		direction = 1.0
+		sprite.flip_v = true
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
-	# Le vaisseau remonte
-	direction = -1.0
-	sprite.flip_v = false
+	if (body == self):
+		# Le vaisseau remonte
+		direction = -1.0
+		sprite.flip_v = false

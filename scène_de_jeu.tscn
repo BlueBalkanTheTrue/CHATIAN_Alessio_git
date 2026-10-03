@@ -146,7 +146,7 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zone vide ciel" unique_id=1797438139]
 shape = SubResource("RectangleShape2D_00xqi")
 
-[connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Spaceship" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
+[connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Spaceship" method="_on_zone_vide_ciel_body_entered"]
+[connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]

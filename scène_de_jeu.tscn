@@ -31,10 +31,10 @@ size = Vector2(268.9458, 24.713066)
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
 [node name="Background" type="TextureRect" parent="." unique_id=273818866]
-offset_left = -691.0
-offset_top = -608.0
-offset_right = 4271.0
-offset_bottom = 1252.75
+offset_left = -856.00006
+offset_top = -601.0
+offset_right = 4106.0
+offset_bottom = 1259.75
 scale = Vector2(1.7851441, 1)
 texture = SubResource("CompressedTexture2D_crqwh")
 expand_mode = 5
@@ -87,7 +87,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 
 [node name="Mur gauche" type="StaticBody2D" parent="." unique_id=1834972052]
 visible = false
-position = Vector2(16.99997, 296)
+position = Vector2(-144, 284)
 rotation = 1.5709978
 scale = Vector2(10, 37.616)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")

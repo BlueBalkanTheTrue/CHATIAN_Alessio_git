@@ -9,7 +9,7 @@ var gravity_sign = 1.0 # 1 pour normale, -1 pour inversée
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 #Nombre de saut maximum que peut effectuer le personnage 
-const MAX_JUMP = 3
+const MAX_JUMP = 1
 const MAX_CHANGE_GRAVITY = 1
 
 #Variable pour compter le nombre de saut qu'effectue le personnage
@@ -18,7 +18,7 @@ var nb_jumps = 1
 var nb_change_gravity = 1
 
 # Variable pour retourner au début du niveau à la chute.
-var last_safe_position:= Vector2(0.0 , 100.0)
+var last_safe_position:= Vector2(0.0 , 0.0)
 
 @onready var sprite = $SpritePerso
 
@@ -61,13 +61,16 @@ func _physics_process(delta: float) -> void:
 func respawn_on_last_platform() -> void:
 	global_position = last_safe_position
 	velocity = Vector2.ZERO # Annule l'élan de la chute
-	#Empêcher de resauter lors du respawn
-	nb_jumps = MAX_JUMP
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.respawn_on_last_platform()
+		#Remettre la gravité à la normale à la mort
+		#+ retourner le sprite
+		gravity_sign = 1
+		sprite.flip_v = gravity_sign < 0
+		up_direction = Vector2.UP * gravity_sign
 		
 func switch_gravity():
 		

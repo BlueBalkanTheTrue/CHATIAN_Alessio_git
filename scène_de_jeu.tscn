@@ -1,15 +1,18 @@
 [gd_scene format=3 uid="uid://dv8kp7k43vwj"]
 
 [ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
-[ext_resource type="Texture2D" uid="uid://qglllyijoq7n" path="res://icon.svg" id="1_vwegr"]
+[ext_resource type="Texture2D" uid="uid://bcd0ggai40d6n" path="res://0001_Champignon1.png" id="2_crqwh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eumj"]
-size = Vector2(72.80821, 100.33156)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_crqwh"]
+load_path = "res://.godot/imported/tilemap-backgrounds_packed.png-2a24385338b4277a2f759755d1222805.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5dpk2"]
+size = Vector2(29.631445, 38.83563)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1eumj"]
 
 [sub_resource type="Gradient" id="Gradient_crqwh"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+colors = PackedColorArray(0.6327876, 0, 0.21367183, 1, 0.6313726, 0, 0.21176471, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_s3cyo"]
 gradient = SubResource("Gradient_crqwh")
@@ -19,17 +22,24 @@ size = Vector2(268.9458, 24.713066)
 
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=273818866]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("CompressedTexture2D_crqwh")
+expand_mode = 5
+stretch_mode = 6
+
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=458666525]
 script = ExtResource("1_crqwh")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2108172516]
-position = Vector2(196, 198)
-texture = ExtResource("1_vwegr")
+position = Vector2(206, 200)
+texture = ExtResource("2_crqwh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2124196506]
-position = Vector2(196.00002, 198.5873)
+position = Vector2(205.78854, 199.00002)
 scale = Vector2(1.7691653, 1.2874771)
-shape = SubResource("RectangleShape2D_1eumj")
+shape = SubResource("RectangleShape2D_5dpk2")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=362960727]
 position = Vector2(176.99998, 291)

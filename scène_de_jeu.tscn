@@ -31,10 +31,11 @@ size = Vector2(268.9458, 24.713066)
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
 [node name="Background" type="TextureRect" parent="." unique_id=273818866]
-offset_left = -274.0
+offset_left = -691.0
 offset_top = -608.0
-offset_right = 4688.0
+offset_right = 4271.0
 offset_bottom = 1252.75
+scale = Vector2(1.7851441, 1)
 texture = SubResource("CompressedTexture2D_crqwh")
 expand_mode = 5
 stretch_mode = 6
@@ -79,6 +80,44 @@ scale = Vector2(1.0428303, 1)
 texture = SubResource("GradientTexture1D_s3cyo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=995805805]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="Mur gauche" type="StaticBody2D" parent="." unique_id=1834972052]
+visible = false
+position = Vector2(16.99997, 296)
+rotation = 1.5709978
+scale = Vector2(10, 37.616)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Mur gauche" unique_id=167144520]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mur gauche" unique_id=1116149081]
+position = Vector2(23.858093, 0.930995)
+scale = Vector2(1, 0.04219282)
+shape = SubResource("RectangleShape2D_8ksl6")
+debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="Mur droit" type="StaticBody2D" parent="." unique_id=249791841]
+visible = false
+position = Vector2(5020.0005, 182.00002)
+rotation = 1.5709978
+scale = Vector2(10, 37.616)
+physics_material_override = SubResource("PhysicsMaterial_1eumj")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Mur droit" unique_id=21355493]
+position = Vector2(23.858093, 0.93099463)
+scale = Vector2(1.0428303, 1)
+texture = SubResource("GradientTexture1D_s3cyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mur droit" unique_id=956625150]
 position = Vector2(23.858093, 0.930995)
 scale = Vector2(1, 0.04219282)
 shape = SubResource("RectangleShape2D_8ksl6")
@@ -136,8 +175,8 @@ shape = SubResource("RectangleShape2D_8ksl6")
 debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 
 [node name="Zone vide" type="Area2D" parent="." unique_id=2067291019]
-position = Vector2(623, 1502)
-scale = Vector2(90.100586, 24.832258)
+position = Vector2(2523.9998, 1237)
+scale = Vector2(369.82065, 24.832258)
 script = ExtResource("3_k6mny")
 metadata/_edit_group_ = true
 
@@ -145,8 +184,8 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_00xqi")
 
 [node name="Zone vide ciel" type="Area2D" parent="." unique_id=501888415]
-position = Vector2(627.00006, -851.99994)
-scale = Vector2(90.100586, 24.832258)
+position = Vector2(2003.9999, -601)
+scale = Vector2(406.261, 24.832)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("3_k6mny")

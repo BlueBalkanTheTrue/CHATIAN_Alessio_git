@@ -1,8 +1,6 @@
 extends CharacterBody2D
 
 # Gravity variables
-var gravitySwitchPressed = false
-var shift_was_pressed = false
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var gravity_sign = 1.0 # 1 pour normale, -1 pour inversée
 
@@ -33,12 +31,9 @@ func _physics_process(delta: float) -> void:
 	# Détecter uniquement le moment où Shift est pressé
 	var shift_pressed = Input.is_key_pressed(KEY_SHIFT)
 
-	if shift_pressed and not shift_was_pressed and not gravitySwitchPressed and nb_change_gravity < MAX_CHANGE_GRAVITY:
+	if shift_pressed and nb_change_gravity < MAX_CHANGE_GRAVITY:
 		switch_gravity()
 		nb_change_gravity +=1
-		
-
-	shift_was_pressed = shift_pressed
 			
 	# Handle jump
 	if Input.is_action_just_pressed("ui_accept"):
@@ -76,13 +71,10 @@ func _on_zone_vide_body_entered(body: Node2D) -> void:
 		
 func switch_gravity():
 		
-		gravitySwitchPressed = true # Verrouiller le changement de gravité
-		
 		gravity_sign *= -1 # Inversement gravité
 		
 		sprite.flip_v = gravity_sign < 0 # Inversement sprite
 		
 		# inverse pour godot pour que le ciel devienne le sol et en vice versa
 		up_direction = Vector2.UP * gravity_sign
-		gravitySwitchPressed = false # Ne plus lock le changement de gravité
 		

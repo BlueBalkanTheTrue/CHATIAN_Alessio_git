@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
 [ext_resource type="Texture2D" uid="uid://bcd0ggai40d6n" path="res://0001_Champignon1.png" id="2_crqwh"]
+[ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://zone_vide.gd" id="3_k6mny"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_crqwh"]
 load_path = "res://.godot/imported/tilemap-backgrounds_packed.png-2a24385338b4277a2f759755d1222805.ctex"
@@ -19,6 +20,8 @@ gradient = SubResource("Gradient_crqwh")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ksl6"]
 size = Vector2(268.9458, 24.713066)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_00xqi"]
 
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
@@ -107,3 +110,14 @@ position = Vector2(23.858093, 0.930995)
 scale = Vector2(1, 0.04219282)
 shape = SubResource("RectangleShape2D_8ksl6")
 debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
+
+[node name="Zone vide" type="Area2D" parent="." unique_id=2067291019]
+position = Vector2(622.99994, 897)
+scale = Vector2(90.100586, 24.832258)
+script = ExtResource("3_k6mny")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone vide" unique_id=2056413787]
+shape = SubResource("RectangleShape2D_00xqi")
+
+[connection signal="body_entered" from="Zone vide" to="CharacterBody2D" method="_on_zone_vide_body_entered"]

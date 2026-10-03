@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dv8kp7k43vwj"]
 
 [ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
-[ext_resource type="Texture2D" uid="uid://bcd0ggai40d6n" path="res://0001_Champignon1.png" id="2_crqwh"]
+[ext_resource type="Texture2D" uid="uid://bcd0ggai40d6n" path="res://Sprites/0001_Champignon1.png" id="2_crqwh"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://zone_vide.gd" id="3_k6mny"]
-[ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://spaceship.png" id="4_1v38i"]
+[ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="4_1v38i"]
 [ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_crqwh"]

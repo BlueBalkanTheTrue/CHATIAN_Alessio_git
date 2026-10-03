@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcd0ggai40d6n"
-path="res://.godot/imported/0001_Champignon1.png-398c17193ffa942e5489bda2d3dfb64c.ctex"
+uid="uid://bj07o37a7ncah"
+path="res://.godot/imported/spaceship.png-6cc90bbe1211f215da0d5c0f0f71ab5a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://0001_Champignon1.png"
-dest_files=["res://.godot/imported/0001_Champignon1.png-398c17193ffa942e5489bda2d3dfb64c.ctex"]
+source_file="res://Sprites/spaceship.png"
+dest_files=["res://.godot/imported/spaceship.png-6cc90bbe1211f215da0d5c0f0f71ab5a.ctex"]
 
 [params]
 

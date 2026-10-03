@@ -38,6 +38,7 @@ expand_mode = 5
 stretch_mode = 6
 
 [node name="Spaceship" type="CharacterBody2D" parent="." unique_id=1209207780]
+collision_layer = 3
 script = ExtResource("4_e2uun")
 
 [node name="Sprite2D" type="Sprite2D" parent="Spaceship" unique_id=1857575502]
@@ -140,6 +141,8 @@ shape = SubResource("RectangleShape2D_00xqi")
 [node name="Zone vide ciel" type="Area2D" parent="." unique_id=501888415]
 position = Vector2(596, -249.99988)
 scale = Vector2(90.100586, 24.832258)
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("3_k6mny")
 metadata/_edit_group_ = true
 

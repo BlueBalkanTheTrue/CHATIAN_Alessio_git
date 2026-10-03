@@ -2,8 +2,9 @@ extends CharacterBody2D
 
 @onready var sprite = $Sprite2D
 
-var vitesse := 80.0
-var direction := -1.0
+#La vitesse va définir qu'il va avancer de 80 pixel par déplacement.
+var vitesse = 80.0
+var direction = -1.0
 
 
 func _process(delta: float) -> void:

@@ -63,8 +63,7 @@ func respawn_on_last_platform() -> void:
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.respawn_on_last_platform()
-		#Remettre la gravité à la normale à la mort
-		#+ retourner le sprite
+		#Remettre la gravité à la normale à la mort et retourner le sprite
 		gravity_sign = 1
 		sprite.flip_v = gravity_sign < 0
 		up_direction = Vector2.UP * gravity_sign

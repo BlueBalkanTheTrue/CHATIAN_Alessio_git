@@ -15,7 +15,7 @@ const MAX_CHANGE_GRAVITY = 1
 #Variable pour compter le nombre de saut qu'effectue le personnage
 var nb_jumps = 1
 #Variable pour compter le nombre de changement de gravité
-var nb_change_gravity = 1
+var nb_change_gravity = 0
 
 # Variable pour retourner au début du niveau à la chute.
 var last_safe_position:= Vector2(0.0 , 0.0)
@@ -28,12 +28,14 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor():
 		nb_jumps = 1
+		nb_change_gravity = 0
 		
 	# Détecter uniquement le moment où Shift est pressé
 	var shift_pressed = Input.is_key_pressed(KEY_SHIFT)
 
-	if shift_pressed and not shift_was_pressed and not gravitySwitchPressed:
+	if shift_pressed and not shift_was_pressed and not gravitySwitchPressed and nb_change_gravity < MAX_CHANGE_GRAVITY:
 		switch_gravity()
+		nb_change_gravity +=1
 		
 
 	shift_was_pressed = shift_pressed
@@ -81,7 +83,6 @@ func switch_gravity():
 		sprite.flip_v = gravity_sign < 0 # Inversement sprite
 		
 		# inverse pour godot pour que le ciel devienne le sol et en vice versa
-		up_direction = Vector2.UP * gravity_sign 
-		await get_tree().create_timer(1).timeout
+		up_direction = Vector2.UP * gravity_sign
 		gravitySwitchPressed = false # Ne plus lock le changement de gravité
 		

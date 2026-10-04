@@ -241,25 +241,31 @@ shape = SubResource("RectangleShape2D_00xqi")
 
 [node name="enemy" type="Node2D" parent="." unique_id=1254346419]
 
-[node name="Area2D" type="Area2D" parent="enemy" unique_id=922386060]
+[node name="EnemyBase" type="Area2D" parent="enemy" unique_id=922386060]
 position = Vector2(866, 834)
 script = ExtResource("8_k2o7d")
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/Area2D" unique_id=1715427964]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
 position = Vector2(0, 3.0000076)
 scale = Vector2(3.2, -1.47)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/Area2D" unique_id=1871191136]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
 position = Vector2(-1, -7)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_s3cyo")
 autoplay = "default"
 frame_progress = 0.27536234
 
+[node name="LeftLimit" type="Marker2D" parent="enemy" unique_id=1617822134]
+position = Vector2(754, 853)
+
+[node name="RightLimit" type="Marker2D" parent="enemy" unique_id=1664122003]
+position = Vector2(1015, 847)
+
 [connection signal="body_entered" from="Zone vide" to="Spaceship" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Spaceship" method="_on_zone_vide_ciel_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="enemy/Area2D" to="enemy/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="enemy/EnemyBase" to="enemy/EnemyBase" method="_on_body_entered"]

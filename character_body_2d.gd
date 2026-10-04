@@ -82,15 +82,15 @@ func _physics_process(delta: float) -> void:
 func respawn() -> void:
 	global_position = last_safe_position
 	velocity = Vector2.ZERO # Annule l'élan de la chute
+	#Remettre la gravité à la normale à la mort et retourner le sprite
+	gravity_sign = 1
+	sprite.flip_v = gravity_sign < 0
+	up_direction = Vector2.UP * gravity_sign
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.respawn()
-		#Remettre la gravité à la normale à la mort et retourner le sprite
-		gravity_sign = 1
-		sprite.flip_v = gravity_sign < 0
-		up_direction = Vector2.UP * gravity_sign
 		
 func switch_gravity():
 		

@@ -38,6 +38,7 @@ gradient = SubResource("Gradient_crqwh")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00xqi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qmg6i"]
+radius = 7.3342743
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s3cyo"]
 animations = [{
@@ -252,7 +253,7 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
 position = Vector2(0, 3.0000076)
-scale = Vector2(3.4850998, -1.4047972)
+scale = Vector2(3.4850998, -1.0447582)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
@@ -268,7 +269,7 @@ script = ExtResource("17_rh0iu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
 position = Vector2(0, 4.0000076)
-scale = Vector2(4.12, -1.7100391)
+scale = Vector2(4.4994264, -1.6288643)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="FloorCheck" type="RayCast2D" parent="enemy/EnemyBase" unique_id=1480107578]

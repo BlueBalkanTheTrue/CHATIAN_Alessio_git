@@ -7,15 +7,15 @@
 [ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="4_1v38i"]
 [ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
 [ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="5_h2tt1"]
-[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://iceSlime001.png" id="8_7nt2d"]
+[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="8_7nt2d"]
 [ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://ennemy.gd" id="8_k2o7d"]
-[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://iceSlime002.png" id="9_k2o7d"]
-[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://iceSlime003.png" id="10_rh0iu"]
-[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://iceSlime004.png" id="11_fpw10"]
-[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://iceSlime005.png" id="12_f24o1"]
-[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://iceSlime006.png" id="13_7rgl8"]
-[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://iceSlime007.png" id="14_jc4tk"]
-[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://iceSlime008.png" id="15_mx3ew"]
+[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="9_k2o7d"]
+[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://Sprites/iceSlime003.png" id="10_rh0iu"]
+[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://Sprites/iceSlime004.png" id="11_fpw10"]
+[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://Sprites/iceSlime005.png" id="12_f24o1"]
+[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://Sprites/iceSlime006.png" id="13_7rgl8"]
+[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="14_jc4tk"]
+[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="15_mx3ew"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg6i"]
 size = Vector2(48, 62)
@@ -112,6 +112,9 @@ limit_left = 0
 limit_top = -350
 limit_bottom = 900
 position_smoothing_enabled = true
+
+[node name="shootingPoint" type="Marker2D" parent="Player" unique_id=784355366]
+position = Vector2(238, 195)
 
 [node name="Platform1" type="StaticBody2D" parent="." unique_id=362960727]
 position = Vector2(200, 832)

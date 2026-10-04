@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq6lb3wik2u6q"
-path="res://.godot/imported/iceSlime004.png-9d24bde236041066c0cb4ad587a9d745.ctex"
+uid="uid://dxmxthnspuavj"
+path="res://.godot/imported/iceSlime005.png-74fff4f2bf676a92cfba79ee93de6916.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://iceSlime004.png"
-dest_files=["res://.godot/imported/iceSlime004.png-9d24bde236041066c0cb4ad587a9d745.ctex"]
+source_file="res://Sprites/iceSlime005.png"
+dest_files=["res://.godot/imported/iceSlime005.png-74fff4f2bf676a92cfba79ee93de6916.ctex"]
 
 [params]
 

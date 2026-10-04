@@ -20,6 +20,8 @@ var nb_change_gravity = 0
 var last_safe_position:= Vector2(22.0 , 622.0)
 
 @onready var sprite = $SpritePerso
+@onready var gravityshot = preload("res://gravity_shot.tscn")
+@onready var shootingPoint = $shootingPoint
 
 func _physics_process(delta: float) -> void:
 	# Gravité
@@ -43,7 +45,16 @@ func _physics_process(delta: float) -> void:
 		elif nb_jumps < MAX_JUMP:
 			velocity.y = JUMP_VELOCITY * gravity_sign
 			nb_jumps += 1
-
+	
+	#Gestion du tir de gravité
+	if Input.is_action_just_pressed("GravityShot"):
+		var gravityshot_instance = gravityshot.instantiate()
+		#modification de sa position au moment où on l'appel
+		#Va apparaître au marker2D placé près du joueur
+		gravityshot_instance.global_position = shootingPoint.global_position
+		
+		owner.add_child(gravityshot_instance)
+		
 	# Déplacement
 	var direction := Input.get_axis("ui_left", "ui_right")
 	

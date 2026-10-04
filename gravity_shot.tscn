@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://t5flg5ktd302"]
+
+[ext_resource type="Texture2D" uid="uid://dm3sr5q8yfjmo" path="res://Sprites/0011_projectileGravity.png" id="1_aquj7"]
+[ext_resource type="Script" uid="uid://dmaj7h44why1p" path="res://gravity_shot.gd" id="1_xdbdr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1eumj"]
+size = Vector2(12, 10)
+
+[node name="gravityShot" type="Area2D" unique_id=452939324]
+position = Vector2(171, 124)
+script = ExtResource("1_xdbdr")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1065828287]
+shape = SubResource("RectangleShape2D_1eumj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1566390821]
+texture = ExtResource("1_aquj7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1553481298]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

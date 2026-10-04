@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name Player
 
 # Gravity variables
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -55,14 +56,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 # Fonction appelée lors de la chute dans le vide
-func respawn_on_last_platform() -> void:
+func respawn() -> void:
 	global_position = last_safe_position
 	velocity = Vector2.ZERO # Annule l'élan de la chute
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		body.respawn_on_last_platform()
+		body.respawn()
 		#Remettre la gravité à la normale à la mort et retourner le sprite
 		gravity_sign = 1
 		sprite.flip_v = gravity_sign < 0
@@ -76,4 +77,3 @@ func switch_gravity():
 		
 		# inverse pour godot pour que le ciel devienne le sol et en vice versa
 		up_direction = Vector2.UP * gravity_sign
-		

@@ -22,7 +22,7 @@
 size = Vector2(48, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dpk2"]
-size = Vector2(29.631445, 38.83563)
+size = Vector2(35.044777, 39.612396)
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1eumj"]
 
@@ -103,7 +103,7 @@ position = Vector2(206, 200)
 texture = ExtResource("2_crqwh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124196506]
-position = Vector2(205.78854, 199.00002)
+position = Vector2(205, 199.50006)
 scale = Vector2(1.7691653, 1.2874771)
 shape = SubResource("RectangleShape2D_5dpk2")
 
@@ -248,10 +248,11 @@ shape = SubResource("RectangleShape2D_00xqi")
 [node name="EnemyBase" type="CharacterBody2D" parent="enemy" unique_id=1060023454]
 position = Vector2(866, 834)
 script = ExtResource("8_k2o7d")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
 position = Vector2(0, 3.0000076)
-scale = Vector2(3.2, -1.47)
+scale = Vector2(3.4850998, -1.4047972)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
@@ -266,8 +267,8 @@ position = Vector2(-1, -1)
 script = ExtResource("17_rh0iu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
-position = Vector2(0, 3.0000076)
-scale = Vector2(3.2, -1.47)
+position = Vector2(0, 4.0000076)
+scale = Vector2(4.12, -1.7100391)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="FloorCheck" type="RayCast2D" parent="enemy/EnemyBase" unique_id=1480107578]

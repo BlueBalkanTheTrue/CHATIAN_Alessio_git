@@ -50,7 +50,9 @@ position = Vector2(1037, 609)
 shape = SubResource("RectangleShape2D_qmg6i")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=458666525]
+position = Vector2(22, 622)
 script = ExtResource("1_crqwh")
+metadata/_edit_group_ = true
 
 [node name="SpritePerso" type="Sprite2D" parent="Player" unique_id=2108172516]
 position = Vector2(206, 200)
@@ -63,10 +65,13 @@ shape = SubResource("RectangleShape2D_5dpk2")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1334761652]
 position = Vector2(202, 206)
+limit_left = 0
+limit_top = -350
+limit_bottom = 900
 position_smoothing_enabled = true
 
 [node name="Platform1" type="StaticBody2D" parent="." unique_id=362960727]
-position = Vector2(176.99998, 291)
+position = Vector2(200, 832)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -82,25 +87,8 @@ position = Vector2(25.466125, 0.9038701)
 scale = Vector2(0.3992753, 0.01)
 texture = ExtResource("5_h2tt1")
 
-[node name="Platform5" type="StaticBody2D" parent="." unique_id=432492673]
-position = Vector2(1220, 764)
-scale = Vector2(10.311126, 332.16833)
-physics_material_override = SubResource("PhysicsMaterial_1eumj")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform5" unique_id=130995613]
-position = Vector2(23.858093, 0.930995)
-scale = Vector2(1, 0.04219282)
-shape = SubResource("RectangleShape2D_8ksl6")
-debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
-
-[node name="SnowPlatform" type="Sprite2D" parent="Platform5" unique_id=127178911]
-position = Vector2(25.466125, 0.9038701)
-scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("5_h2tt1")
-
 [node name="Platform2" type="StaticBody2D" parent="." unique_id=1887742052]
-position = Vector2(534, 29)
+position = Vector2(528, 514)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -117,7 +105,7 @@ scale = Vector2(0.3992753, 0.01)
 texture = ExtResource("5_h2tt1")
 
 [node name="Platform3" type="StaticBody2D" parent="." unique_id=301090617]
-position = Vector2(738, 412)
+position = Vector2(861, 844)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -134,7 +122,7 @@ scale = Vector2(0.3992753, 0.01)
 texture = ExtResource("5_h2tt1")
 
 [node name="Platform4" type="StaticBody2D" parent="." unique_id=778523284]
-position = Vector2(1139, 45)
+position = Vector2(1534, 404)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -198,7 +186,7 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_00xqi")
 
 [node name="Zone vide ciel" type="Area2D" parent="." unique_id=501888415]
-position = Vector2(4035, -603.00006)
+position = Vector2(4027, -641.00006)
 scale = Vector2(406.261, 24.832)
 collision_layer = 3
 collision_mask = 3

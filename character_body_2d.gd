@@ -16,7 +16,7 @@ var nb_jumps = 1
 var nb_change_gravity = 0
 
 # Variable pour retourner au début du niveau à la chute.
-var last_safe_position:= Vector2(0.0 , 0.0)
+var last_safe_position:= Vector2(22.0 , 622.0)
 
 @onready var sprite = $SpritePerso
 

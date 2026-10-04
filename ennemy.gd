@@ -1,36 +1,40 @@
 extends CharacterBody2D
-class_name Enemy      
+class_name Enemy
 
-@export var speed = -50.0 
+@export var speed := 50.0          # maintenant toujours positif
+var direction := -1.0              # -1 = gauche, 1 = droite
 
-# Limite à gauche et à droite pour délimiter le déplacement de l'ennemi
-@onready var leftLimit = $"../LeftLimit"
-@onready var rightLimit = $"../RightLimit"
-# Variable afin de pouvoir accéder au sprite pour le retourner
 @onready var animated_sprite = $AnimatedSprite2D
+@onready var floor_check: RayCast2D = $FloorCheck
 
-# Gravity variables
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
-var gravity_sign = 1.0 # 1 pour normale, -1 pour inversée
-var gravity_on : bool = false
+var gravity_sign := 1.0
 
-# Gère le déplacement de l'ennemi constant
+func _ready() -> void:
+	# Place le rayon du bon côté dès le départ
+	floor_check.position.x = floor_check.position.x * direction
+
 func _physics_process(delta: float) -> void:
-		# --- COMPORTEMENT NORMAL (Patrouille) ---
-		velocity.x = speed
-		# Inversion du sens aux limites
-		if global_position.x >= rightLimit.global_position.x:
-			speed = -speed
-			animated_sprite.flip_h = false
-		elif global_position.x <= leftLimit.global_position.x:
-			speed = -speed
-			animated_sprite.flip_h = true
-		# move_and_slide() déplace le CharacterBody2D en gérant les collisions avec le sol et les murs
-		move_and_slide()
+	velocity.y += gravity * gravity_sign * delta
+	velocity.x = direction * speed
 
+	# Demi-tour : seulement si l'ennemi est posé sur une surface
+	#Is_colliding est une méthode du RayCast2D
+	if is_on_floor() and (is_on_wall() or not floor_check.is_colliding()):
+		turn_around()
+
+	move_and_slide()
+
+func turn_around() -> void:
+	direction *= -1
+	animated_sprite.flip_h = direction > 0   
+	# Le rayon passe de l'autre côté de l'ennemi
+	floor_check.position.x = floor_check.position.x * direction
+
+#Techniquement la même méthode que pour le joueur presque
 func _gravity_on() -> void:
-	gravity_sign *= -1 # Inversement gravité
-	animated_sprite.flip_v = true 
-	# inverse pour godot pour que le ciel devienne le sol et en vice versa
+	gravity_sign *= -1
+	animated_sprite.flip_v = gravity_sign < 0
 	up_direction = Vector2.UP * gravity_sign
-	
+	# Le rayon doit pointer vers le "nouveau sol"
+	floor_check.target_position.y = floor_check.target_position.y * gravity_sign

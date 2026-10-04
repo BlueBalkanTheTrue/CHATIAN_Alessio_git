@@ -135,7 +135,7 @@ scale = Vector2(0.3992753, 0.01)
 texture = ExtResource("5_h2tt1")
 
 [node name="Platform2" type="StaticBody2D" parent="." unique_id=1887742052]
-position = Vector2(547.99994, 484.00003)
+position = Vector2(849, 489)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -270,11 +270,9 @@ position = Vector2(0, 3.0000076)
 scale = Vector2(3.2, -1.47)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
-[node name="LeftLimit" type="Marker2D" parent="enemy" unique_id=1617822134]
-position = Vector2(754, 853)
-
-[node name="RightLimit" type="Marker2D" parent="enemy" unique_id=1664122003]
-position = Vector2(1015, 847)
+[node name="FloorCheck" type="RayCast2D" parent="enemy/EnemyBase" unique_id=1480107578]
+position = Vector2(-11, 3)
+target_position = Vector2(0, 40)
 
 [connection signal="body_entered" from="Zone vide" to="Spaceship" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]

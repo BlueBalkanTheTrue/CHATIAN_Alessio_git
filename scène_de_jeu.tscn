@@ -276,6 +276,7 @@ target_position = Vector2(0, 40)
 
 [connection signal="body_entered" from="Zone vide" to="Spaceship" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
+[connection signal="body_entered" from="Zone vide" to="enemy/EnemyBase" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Spaceship" method="_on_zone_vide_ciel_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="enemy/EnemyBase/ZoneTueuse" to="enemy/EnemyBase/ZoneTueuse" method="_on_body_entered"]

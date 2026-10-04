@@ -15,13 +15,19 @@ const MAX_CHANGE_GRAVITY = 1
 var nb_jumps = 1
 #Variable pour compter le nombre de changement de gravité
 var nb_change_gravity = 0
-
 # Variable pour retourner au début du niveau à la chute.
 var last_safe_position:= Vector2(22.0 , 622.0)
+#Variable pour gérer l'endroit où regarde le joueur
+var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
+
+
 
 @onready var sprite = $SpritePerso
 @onready var gravityshot = preload("res://gravity_shot.tscn")
 @onready var shootingPoint = $shootingPoint
+#Shoot_offset se base sur l'endroit d'où est tiré le projectile 
+#à la base dans l'éditeur
+@onready var shoot_offset = shootingPoint.position.x - sprite.position.x
 
 func _physics_process(delta: float) -> void:
 	# Gravité
@@ -49,10 +55,11 @@ func _physics_process(delta: float) -> void:
 	#Gestion du tir de gravité
 	if Input.is_action_just_pressed("GravityShot"):
 		var gravityshot_instance = gravityshot.instantiate()
+		#pour tirer là où on regarde
+		gravityshot_instance.direction = facing
 		#modification de sa position au moment où on l'appel
 		#Va apparaître au marker2D placé près du joueur
 		gravityshot_instance.global_position = shootingPoint.global_position
-		
 		owner.add_child(gravityshot_instance)
 		
 	# Déplacement
@@ -61,6 +68,11 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction * SPEED
 		sprite.flip_h = direction < 0
+		#renvoie -1 si la valeur est négative
+		#renvoie 1 si la valeur est positive
+		facing = sign(direction)
+		#On met à jour le tir au moment où on tourne
+		shootingPoint.position.x = sprite.position.x + shoot_offset * facing
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 				

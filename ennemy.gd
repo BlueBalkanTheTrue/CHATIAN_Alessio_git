@@ -35,6 +35,9 @@ func turn_around() -> void:
 func _gravity_on() -> void:
 	gravity_sign *= -1
 	animated_sprite.flip_v = gravity_sign < 0
+	#Pour le décalage du sprite
+	animated_sprite.position.y *= -1
 	up_direction = Vector2.UP * gravity_sign
 	# Le rayon doit pointer vers le "nouveau sol"
 	floor_check.target_position.y = abs(floor_check.target_position.y) * gravity_sign
+	

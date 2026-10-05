@@ -153,7 +153,7 @@ scale = Vector2(0.3992753, 0.01)
 texture = ExtResource("5_h2tt1")
 
 [node name="Platform3" type="StaticBody2D" parent="." unique_id=301090617]
-position = Vector2(861, 844)
+position = Vector2(859, 824.00006)
 scale = Vector2(0.9424291, 37.61604)
 physics_material_override = SubResource("PhysicsMaterial_1eumj")
 metadata/_edit_group_ = true
@@ -245,19 +245,21 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_00xqi")
 
 [node name="enemy" type="Node2D" parent="." unique_id=1254346419]
+position = Vector2(-2.0000002, 9)
+scale = Vector2(1.0095253, 0.9650896)
+metadata/_edit_group_ = true
 
 [node name="EnemyBase" type="CharacterBody2D" parent="enemy" unique_id=1060023454]
-position = Vector2(866, 834)
+position = Vector2(866, 837)
 script = ExtResource("8_k2o7d")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
-position = Vector2(0, 3.0000076)
 scale = Vector2(3.4850998, -1.0447582)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
-position = Vector2(-1, -7)
+position = Vector2(0, -10)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_s3cyo")
 autoplay = "default"
@@ -268,7 +270,6 @@ position = Vector2(-1, -1)
 script = ExtResource("17_rh0iu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
-position = Vector2(0, 4.0000076)
 scale = Vector2(4.4994264, -1.6288643)
 shape = SubResource("CapsuleShape2D_qmg6i")
 

@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
 [ext_resource type="Texture2D" uid="uid://b6q2ujf1bt7oq" path="res://Sprites/0012_robotGravity-Sheet.png" id="5_fpw10"]
 [ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="5_h2tt1"]
+[ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="6_7rgl8"]
 [ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="6_f24o1"]
 [ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="8_7nt2d"]
 [ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://ennemy.gd" id="8_k2o7d"]
@@ -32,6 +33,38 @@ region = Rect2(0, 0, 64, 64)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jc4tk"]
 atlas = ExtResource("5_fpw10")
 region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tq6lt"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(0, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c2rsi"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(42, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6tud0"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(84, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8mox"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(126, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71d5d"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(168, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q1cxt"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(210, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jm61h"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(252, 0, 42, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l6qd"]
+atlas = ExtResource("6_7rgl8")
+region = Rect2(294, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mx3ew"]
 atlas = ExtResource("6_f24o1")
@@ -80,6 +113,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_tq6lt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c2rsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6tud0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8mox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71d5d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q1cxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jm61h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l6qd")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_mx3ew")
 }, {
 "duration": 1.0,
@@ -122,7 +184,8 @@ gradient = SubResource("Gradient_crqwh")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00xqi"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qmg6i"]
-radius = 7.3342743
+radius = 9.686752
+height = 33.078857
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s3cyo"]
 animations = [{
@@ -202,9 +265,8 @@ position = Vector2(238, 195)
 position = Vector2(278, 181)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_1eumj")
-animation = &"walk"
+animation = &"shoot"
 autoplay = "idle"
-frame_progress = 0.7292913
 
 [node name="Platform1" type="StaticBody2D" parent="." unique_id=362960727]
 position = Vector2(200, 832)
@@ -333,22 +395,20 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_00xqi")
 
 [node name="enemy" type="Node2D" parent="." unique_id=1254346419]
-position = Vector2(-2.0000002, 9)
+position = Vector2(-5, 2)
 scale = Vector2(1.0095253, 0.9650896)
-metadata/_edit_group_ = true
 
 [node name="EnemyBase" type="CharacterBody2D" parent="enemy" unique_id=1060023454]
 position = Vector2(866, 837)
 script = ExtResource("8_k2o7d")
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
 scale = Vector2(3.4850998, -1.0447582)
 shape = SubResource("CapsuleShape2D_qmg6i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
-position = Vector2(0, -10)
-scale = Vector2(2, 2)
+position = Vector2(1.7345762, -23.604076)
+scale = Vector2(2.5, 2.5)
 sprite_frames = SubResource("SpriteFrames_s3cyo")
 autoplay = "default"
 frame_progress = 0.27536234
@@ -358,6 +418,7 @@ position = Vector2(-1, -1)
 script = ExtResource("17_rh0iu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
+position = Vector2(0.7534447, -7.0614586)
 scale = Vector2(4.4994264, -1.6288643)
 shape = SubResource("CapsuleShape2D_qmg6i")
 

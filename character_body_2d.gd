@@ -20,6 +20,14 @@ var last_safe_position:= Vector2(22.0 , 622.0)
 #Variable pour gérer l'endroit où regarde le joueur
 var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
 
+# Frame de l'animation "shoot" au moment de laquelle le projectile part
+# (0 = première frame, 7 = dernière). À ajuster selon le sprite.
+const SHOOT_FRAME = 5
+# Vrai pendant toute la durée de l'animation "shoot" : bloque un nouveau tir
+var is_shooting := false
+# Pour ne tirer le projectile qu'une seule fois par animation
+var shot_fired := false
+
 
 
 @onready var sprite = $AnimatedSprite2D
@@ -28,6 +36,12 @@ var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
 #Shoot_offset se base sur l'endroit d'où est tiré le projectile 
 #à la base dans l'éditeur
 @onready var shoot_offset = shootingPoint.position.x - sprite.position.x
+
+func _ready() -> void:
+	# Fin de l'animation "shoot" -> on libère le tir
+	sprite.animation_finished.connect(_on_animation_finished)
+	# Changement de frame -> on tire le projectile à la bonne frame
+	sprite.frame_changed.connect(_on_frame_changed)
 
 func _physics_process(delta: float) -> void:
 	# Gravité
@@ -53,14 +67,9 @@ func _physics_process(delta: float) -> void:
 			nb_jumps += 1
 	
 	#Gestion du tir de gravité
-	if Input.is_action_just_pressed("GravityShot"):
-		var gravityshot_instance = gravityshot.instantiate()
-		#pour tirer là où on regarde
-		gravityshot_instance.direction = facing
-		#modification de sa position au moment où on l'appel
-		#Va apparaître au marker2D placé près du joueur
-		gravityshot_instance.global_position = shootingPoint.global_position
-		owner.add_child(gravityshot_instance)
+	#On ne peut tirer que si l'animation précédente est terminée
+	if Input.is_action_just_pressed("GravityShot") and not is_shooting:
+		start_shoot()
 		
 	# Déplacement
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -83,6 +92,7 @@ func _physics_process(delta: float) -> void:
 func respawn() -> void:
 	global_position = last_safe_position
 	velocity = Vector2.ZERO # Annule l'élan de la chute
+	is_shooting = false
 	#Remettre la gravité à la normale à la mort et retourner le sprite
 	gravity_sign = 1
 	sprite.flip_v = gravity_sign < 0
@@ -94,13 +104,40 @@ func _on_zone_vide_body_entered(body: Node2D) -> void:
 		body.respawn()
 		
 func update_animation(direction):
-	if direction != 0 and is_on_floor():
-		sprite.play("walk")
-	elif not is_on_floor():
+	#Pendant le tir, on laisse l'animation "shoot" se jouer jusqu'au bout
+	if is_shooting:
+		return
+	if not is_on_floor():
 		sprite.play("jump")
+	elif direction != 0:
+		sprite.play("walk")
 	else:
 		sprite.play("idle")
-		
+
+func start_shoot() -> void:
+	is_shooting = true
+	shot_fired = false
+	sprite.play("shoot")
+
+#Le projectile part à la frame SHOOT_FRAME de l'animation
+func _on_frame_changed() -> void:
+	if is_shooting and not shot_fired and sprite.animation == "shoot" and sprite.frame >= SHOOT_FRAME:
+		shot_fired = true
+		fire_gravity_shot()
+
+func fire_gravity_shot() -> void:
+	var gravityshot_instance = gravityshot.instantiate()
+	#pour tirer là où on regarde
+	gravityshot_instance.direction = facing
+	#Va apparaître au marker2D placé près du joueur
+	gravityshot_instance.global_position = shootingPoint.global_position
+	owner.add_child(gravityshot_instance)
+
+#Fin de l'animation : on peut de nouveau tirer
+func _on_animation_finished() -> void:
+	if sprite.animation == "shoot":
+		is_shooting = false
+
 func switch_gravity():
 		
 		gravity_sign *= -1 # Inversement gravité

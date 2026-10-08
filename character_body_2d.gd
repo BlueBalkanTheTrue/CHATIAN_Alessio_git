@@ -22,7 +22,7 @@ var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
 
 # Frame de l'animation "shoot" au moment de laquelle le projectile part
 # (0 = première frame, 7 = dernière). À ajuster selon le sprite.
-const SHOOT_FRAME = 5
+const SHOOT_FRAME = 6
 # Vrai pendant toute la durée de l'animation "shoot" : bloque un nouveau tir
 var is_shooting := false
 # Pour ne tirer le projectile qu'une seule fois par animation

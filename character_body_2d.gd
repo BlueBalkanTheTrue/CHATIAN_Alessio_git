@@ -22,7 +22,7 @@ var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
 
 
 
-@onready var sprite = $SpritePerso
+@onready var sprite = $AnimatedSprite2D
 @onready var gravityshot = preload("res://gravity_shot.tscn")
 @onready var shootingPoint = $shootingPoint
 #Shoot_offset se base sur l'endroit d'où est tiré le projectile 
@@ -75,7 +75,8 @@ func _physics_process(delta: float) -> void:
 		shootingPoint.position.x = sprite.position.x + shoot_offset * facing
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-				
+		
+	update_animation(direction)
 	move_and_slide()
 	
 # Fonction appelée lors de la chute dans le vide
@@ -91,6 +92,14 @@ func respawn() -> void:
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 		body.respawn()
+		
+func update_animation(direction):
+	if direction != 0 and is_on_floor():
+		sprite.play("walk")
+	elif not is_on_floor():
+		sprite.play("jump")
+	else:
+		sprite.play("idle")
 		
 func switch_gravity():
 		

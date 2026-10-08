@@ -2,11 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://d07m7nwkxueg" path="res://Sprites/009_snowBackground.png" id="1_2y458"]
 [ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
-[ext_resource type="Texture2D" uid="uid://bcd0ggai40d6n" path="res://Sprites/0001_Champignon1.png" id="2_crqwh"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://zone_vide.gd" id="3_k6mny"]
 [ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="4_1v38i"]
 [ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
+[ext_resource type="Texture2D" uid="uid://b6q2ujf1bt7oq" path="res://Sprites/0012_robotGravity-Sheet.png" id="5_fpw10"]
 [ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="5_h2tt1"]
+[ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="6_f24o1"]
 [ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="8_7nt2d"]
 [ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://ennemy.gd" id="8_k2o7d"]
 [ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="9_k2o7d"]
@@ -22,7 +23,90 @@
 size = Vector2(48, 62)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dpk2"]
-size = Vector2(35.044777, 39.612396)
+size = Vector2(31.653345, 46.21441)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rgl8"]
+atlas = ExtResource("5_fpw10")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jc4tk"]
+atlas = ExtResource("5_fpw10")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mx3ew"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(0, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2m2k"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(46, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_refjx"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(92, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys0ui"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(138, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjtd8"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(184, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r150k"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(230, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpncu"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(276, 0, 46, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gn1di"]
+atlas = ExtResource("6_f24o1")
+region = Rect2(322, 0, 46, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eumj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rgl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jc4tk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mx3ew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2m2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_refjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys0ui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjtd8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r150k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpncu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gn1di")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1eumj"]
 
@@ -95,16 +179,12 @@ position = Vector2(1037, 609)
 shape = SubResource("RectangleShape2D_qmg6i")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=458666525]
-position = Vector2(22, 622)
+position = Vector2(-46, 633)
 script = ExtResource("1_crqwh")
 metadata/_edit_group_ = true
 
-[node name="SpritePerso" type="Sprite2D" parent="Player" unique_id=2108172516]
-position = Vector2(206, 200)
-texture = ExtResource("2_crqwh")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124196506]
-position = Vector2(205, 199.50006)
+position = Vector2(278, 184.25)
 scale = Vector2(1.7691653, 1.2874771)
 shape = SubResource("RectangleShape2D_5dpk2")
 
@@ -117,6 +197,14 @@ position_smoothing_enabled = true
 
 [node name="shootingPoint" type="Marker2D" parent="Player" unique_id=784355366]
 position = Vector2(238, 195)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=296368142]
+position = Vector2(278, 181)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1eumj")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.7292913
 
 [node name="Platform1" type="StaticBody2D" parent="." unique_id=362960727]
 position = Vector2(200, 832)

@@ -36,6 +36,9 @@ var shot_fired := false
 #Shoot_offset se base sur l'endroit d'où est tiré le projectile 
 #à la base dans l'éditeur
 @onready var shoot_offset = shootingPoint.position.x - sprite.position.x
+#Décalage vertical du point de tir par rapport au centre du sprite
+#(sert à le retourner quand la gravité s'inverse)
+@onready var shoot_offset_y = shootingPoint.position.y - sprite.position.y
 
 func _ready() -> void:
 	# Fin de l'animation "shoot" -> on libère le tir
@@ -81,7 +84,7 @@ func _physics_process(delta: float) -> void:
 		#renvoie 1 si la valeur est positive
 		facing = sign(direction)
 		#On met à jour le tir au moment où on tourne
-		shootingPoint.position.x = sprite.position.x + shoot_offset * facing
+		update_shooting_point()
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
@@ -97,6 +100,7 @@ func respawn() -> void:
 	gravity_sign = 1
 	sprite.flip_v = gravity_sign < 0
 	up_direction = Vector2.UP * gravity_sign
+	update_shooting_point()
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
@@ -146,3 +150,11 @@ func switch_gravity():
 		
 		# inverse pour godot pour que le ciel devienne le sol et en vice versa
 		up_direction = Vector2.UP * gravity_sign
+		
+		#Le point de tir suit le sprite retourné (plafond <-> sol)
+		update_shooting_point()
+
+#Place le point de tir selon le sens du regard (x) et de la gravité (y)
+func update_shooting_point() -> void:
+	shootingPoint.position.x = sprite.position.x + shoot_offset * facing
+	shootingPoint.position.y = sprite.position.y + shoot_offset_y * gravity_sign

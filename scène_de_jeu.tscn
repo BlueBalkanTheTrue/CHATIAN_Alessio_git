@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://d07m7nwkxueg" path="res://Sprites/009_snowBackground.png" id="1_2y458"]
 [ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://zone_vide.gd" id="3_k6mny"]
-[ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="4_1v38i"]
 [ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
 [ext_resource type="Texture2D" uid="uid://b6q2ujf1bt7oq" path="res://Sprites/0012_robotGravity-Sheet.png" id="5_fpw10"]
 [ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="5_h2tt1"]
@@ -22,7 +21,7 @@
 [ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://zone_tueuse.gd" id="17_rh0iu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg6i"]
-size = Vector2(48, 62)
+size = Vector2(149, 35)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dpk2"]
 size = Vector2(31.653345, 46.21441)
@@ -291,16 +290,18 @@ offset_bottom = 928.0
 texture = ExtResource("1_2y458")
 
 [node name="Spaceship" type="CharacterBody2D" parent="." unique_id=1209207780]
+position = Vector2(159, 3)
 collision_layer = 3
 script = ExtResource("4_e2uun")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Spaceship" unique_id=1857575502]
-position = Vector2(1037, 609)
-scale = Vector2(0.08102247, 0.11483932)
-texture = ExtResource("4_1v38i")
+position = Vector2(1057.2, 580.2525)
+scale = Vector2(0.20164946, 0.32311407)
+texture = ExtResource("5_h2tt1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Spaceship" unique_id=1325080560]
-position = Vector2(1037, 609)
+position = Vector2(1057.5, 581.5)
 shape = SubResource("RectangleShape2D_qmg6i")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=458666525]

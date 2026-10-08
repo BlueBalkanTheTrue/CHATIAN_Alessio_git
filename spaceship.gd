@@ -1,4 +1,5 @@
 extends CharacterBody2D
+class_name moving_plateform
 
 @onready var sprite = $Sprite2D
 
@@ -8,19 +9,19 @@ var direction = -1.0
 
 
 func _process(delta: float) -> void:
-	# Le vaisseau monte ou descend
+	# La plateform monte ou descend
 	position.y += direction * vitesse * delta
 
 
 func _on_zone_vide_ciel_body_entered(body: Node2D) -> void:
 	if (body == self):
-		# Le vaisseau redescend
+		# La plateform redescend
 		direction = 1.0
-		sprite.flip_v = true
+		
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:
 	if (body == self):
-		# Le vaisseau remonte
+		# La plateform remonte
 		direction = -1.0
-		sprite.flip_v = false
+		

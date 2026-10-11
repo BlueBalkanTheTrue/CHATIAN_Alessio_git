@@ -15,8 +15,6 @@ const MAX_CHANGE_GRAVITY = 1
 var nb_jumps = 1
 #Variable pour compter le nombre de changement de gravité
 var nb_change_gravity = 0
-# Variable pour retourner au début du niveau à la chute.
-var last_safe_position:= Vector2(22.0 , 622.0)
 #Variable pour gérer l'endroit où regarde le joueur
 var facing := 1.0   # 1 = regarde à droite, -1 = à gauche
 
@@ -93,14 +91,8 @@ func _physics_process(delta: float) -> void:
 	
 # Fonction appelée lors de la chute dans le vide
 func respawn() -> void:
-	global_position = last_safe_position
-	velocity = Vector2.ZERO # Annule l'élan de la chute
-	is_shooting = false
-	#Remettre la gravité à la normale à la mort et retourner le sprite
-	gravity_sign = 1
-	sprite.flip_v = gravity_sign < 0
-	up_direction = Vector2.UP * gravity_sign
-	update_shooting_point()
+	#Recharge la scène en entière à la mort
+	get_tree().reload_current_scene()
 
 
 func _on_zone_vide_body_entered(body: Node2D) -> void:

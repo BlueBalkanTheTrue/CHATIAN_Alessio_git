@@ -42,6 +42,8 @@ var shot_fired := false
 # Décalage vertical du point de tir par rapport au centre du sprite
 # (sert à le retourner quand la gravité s'inverse)
 @onready var shoot_offset_y = shootingPoint.position.y - sprite.position.y
+@onready var son_tir: AudioStreamPlayer2D = $"../SonTir"
+
 
 func _ready() -> void:
 	# Fin de l'animation "shoot" -> on libère le tir
@@ -134,6 +136,8 @@ func _on_frame_changed() -> void:
 		fire_gravity_shot()
 
 func fire_gravity_shot() -> void:
+	# Lancement du son de tir
+	son_tir.play()
 	var gravityshot_instance = gravityshot.instantiate()
 	# pour tirer là où on regarde
 	gravityshot_instance.direction = facing
@@ -145,6 +149,7 @@ func fire_gravity_shot() -> void:
 func _on_animation_finished() -> void:
 	if sprite.animation == "shoot":
 		state = State.IDLE
+		
 
 func switch_gravity():
 		

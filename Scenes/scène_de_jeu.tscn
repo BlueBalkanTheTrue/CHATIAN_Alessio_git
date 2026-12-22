@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="8_tosxs"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://Scripts/zone_vide.gd" id="9_uk732"]
 [ext_resource type="AudioStream" uid="uid://ciamj2emi86ej" path="res://Sons/ChristmastIsThere.mp3" id="15_ja3bs"]
+[ext_resource type="AudioStream" uid="uid://b6o2e8pafb3jo" path="res://Sons/SciFiShotgun_01.wav" id="16_rve2p"]
 [ext_resource type="Script" uid="uid://cl803sa58hvbv" path="res://Scripts/hud.gd" id="20_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/ennemi.tscn" id="p_ennemi"]
 [ext_resource type="PackedScene" path="res://Scenes/plateforme_neige.tscn" id="p_neige"]
@@ -456,6 +457,10 @@ scale = Vector2(10.680002, 10.160002)
 stream = ExtResource("15_ja3bs")
 volume_db = -10.0
 autoplay = true
+max_distance = 1000000.0
+
+[node name="SonTir" type="AudioStreamPlayer2D" parent="." unique_id=691039319]
+stream = ExtResource("16_rve2p")
 max_distance = 1000000.0
 
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]

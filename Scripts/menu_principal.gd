@@ -1,5 +1,5 @@
 extends Control
-@onready var scene_jeu = preload("res://scène_de_jeu.tscn")
+@onready var scene_jeu = preload("res://Scenes/scène_de_jeu.tscn")
 
 func _on_start_btn_button_down() -> void:
 	pass

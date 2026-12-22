@@ -26,10 +26,8 @@ var is_shooting := false
 # Pour ne tirer le projectile qu'une seule fois par animation
 var shot_fired := false
 
-
-
 @onready var sprite = $AnimatedSprite2D
-@onready var gravityshot = preload("res://gravity_shot.tscn")
+@onready var gravityshot = preload("res://Scenes/gravity_shot.tscn")
 @onready var shootingPoint = $shootingPoint
 #Shoot_offset se base sur l'endroit d'où est tiré le projectile 
 #à la base dans l'éditeur

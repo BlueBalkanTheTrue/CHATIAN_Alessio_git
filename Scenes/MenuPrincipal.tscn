@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b56wam1qexujo"]
 
-[ext_resource type="Script" uid="uid://dq28t01owcdwy" path="res://menu_principal.gd" id="1_0oe1n"]
+[ext_resource type="Script" uid="uid://dq28t01owcdwy" path="res://Scripts/menu_principal.gd" id="1_0oe1n"]
 [ext_resource type="Texture2D" uid="uid://cvfxb4yu57j56" path="res://Sprites/0008_backgroundCity.png" id="2_5dpk2"]
 [ext_resource type="Texture2D" uid="uid://fmv56uukul11" path="res://Sprites/0007_Gravity-export.png" id="2_ba235"]
 

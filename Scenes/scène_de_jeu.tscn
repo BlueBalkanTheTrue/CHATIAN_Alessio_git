@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://dv8kp7k43vwj"]
 
-[ext_resource type="Texture2D" uid="uid://d07m7nwkxueg" path="res://Sprites/009_snowBackground.png" id="1_2y458"]
-[ext_resource type="Script" uid="uid://orlgujujpef4" path="res://character_body_2d.gd" id="1_crqwh"]
-[ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://zone_vide.gd" id="3_k6mny"]
-[ext_resource type="Script" uid="uid://kqtvble8gux" path="res://spaceship.gd" id="4_e2uun"]
-[ext_resource type="Texture2D" uid="uid://b6q2ujf1bt7oq" path="res://Sprites/0012_robotGravity-Sheet.png" id="5_fpw10"]
-[ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="5_h2tt1"]
-[ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="6_7rgl8"]
-[ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="6_f24o1"]
-[ext_resource type="Texture2D" uid="uid://bwnlb2x55r660" path="res://Sprites/robot_jump_sheet.png" id="6_jc4tk"]
-[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="8_7nt2d"]
-[ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://ennemy.gd" id="8_k2o7d"]
-[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="9_k2o7d"]
-[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://Sprites/iceSlime003.png" id="10_rh0iu"]
-[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://Sprites/iceSlime004.png" id="11_fpw10"]
-[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://Sprites/iceSlime005.png" id="12_f24o1"]
-[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://Sprites/iceSlime006.png" id="13_7rgl8"]
-[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="14_jc4tk"]
-[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="15_mx3ew"]
-[ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://zone_tueuse.gd" id="17_rh0iu"]
+[ext_resource type="Texture2D" uid="uid://d07m7nwkxueg" path="res://Sprites/009_snowBackground.png" id="1_8qbgt"]
+[ext_resource type="Script" uid="uid://kqtvble8gux" path="res://Scripts/movingPlateform.gd" id="2_8qbgt"]
+[ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="3_5n500"]
+[ext_resource type="Script" uid="uid://orlgujujpef4" path="res://Scripts/player.gd" id="4_8qbgt"]
+[ext_resource type="Texture2D" uid="uid://b6q2ujf1bt7oq" path="res://Sprites/0012_robotGravity-Sheet.png" id="5_bwihg"]
+[ext_resource type="Texture2D" uid="uid://bwnlb2x55r660" path="res://Sprites/robot_jump_sheet.png" id="6_1idlv"]
+[ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="7_ev1r2"]
+[ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="8_tosxs"]
+[ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://Scripts/zone_vide.gd" id="9_uk732"]
+[ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://Scripts/ennemy.gd" id="10_lluun"]
+[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="11_dk1ri"]
+[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="12_dnhi2"]
+[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://Sprites/iceSlime003.png" id="13_h3u2j"]
+[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://Sprites/iceSlime004.png" id="14_6cm7v"]
+[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://Sprites/iceSlime005.png" id="15_rwxby"]
+[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://Sprites/iceSlime006.png" id="16_ex84e"]
+[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="17_filp1"]
+[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="18_u66v5"]
+[ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://Scripts/zone_tueuse.gd" id="19_7b6au"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg6i"]
 size = Vector2(149, 35)
@@ -27,107 +27,107 @@ size = Vector2(149, 35)
 size = Vector2(31.653345, 46.21441)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7rgl8"]
-atlas = ExtResource("5_fpw10")
+atlas = ExtResource("5_bwihg")
 region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jc4tk"]
-atlas = ExtResource("5_fpw10")
+atlas = ExtResource("5_bwihg")
 region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w02gd"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(0, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3y5mi"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(42, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lf8x8"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(84, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hjbcj"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(126, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4jb8h"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(168, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wmmvs"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(210, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ft78l"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(252, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ld4em"]
-atlas = ExtResource("6_jc4tk")
+atlas = ExtResource("6_1idlv")
 region = Rect2(294, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tq6lt"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(0, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c2rsi"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(42, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6tud0"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(84, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f8mox"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(126, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_71d5d"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(168, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q1cxt"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(210, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jm61h"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(252, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3l6qd"]
-atlas = ExtResource("6_7rgl8")
+atlas = ExtResource("7_ev1r2")
 region = Rect2(294, 0, 42, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mx3ew"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(0, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v2m2k"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(46, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_refjx"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(92, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ys0ui"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(138, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tjtd8"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(184, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r150k"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(230, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dpncu"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(276, 0, 46, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gn1di"]
-atlas = ExtResource("6_f24o1")
+atlas = ExtResource("8_tosxs")
 region = Rect2(322, 0, 46, 46)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1eumj"]
@@ -252,28 +252,28 @@ height = 33.078857
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("8_7nt2d")
+"texture": ExtResource("11_dk1ri")
 }, {
 "duration": 1.0,
-"texture": ExtResource("9_k2o7d")
+"texture": ExtResource("12_dnhi2")
 }, {
 "duration": 1.0,
-"texture": ExtResource("10_rh0iu")
+"texture": ExtResource("13_h3u2j")
 }, {
 "duration": 1.0,
-"texture": ExtResource("11_fpw10")
+"texture": ExtResource("14_6cm7v")
 }, {
 "duration": 1.0,
-"texture": ExtResource("12_f24o1")
+"texture": ExtResource("15_rwxby")
 }, {
 "duration": 1.0,
-"texture": ExtResource("13_7rgl8")
+"texture": ExtResource("16_ex84e")
 }, {
 "duration": 1.0,
-"texture": ExtResource("14_jc4tk")
+"texture": ExtResource("17_filp1")
 }, {
 "duration": 1.0,
-"texture": ExtResource("15_mx3ew")
+"texture": ExtResource("18_u66v5")
 }],
 "loop": 1,
 "name": &"default",
@@ -287,26 +287,26 @@ offset_left = -28.0
 offset_top = -352.0
 offset_right = 10212.0
 offset_bottom = 928.0
-texture = ExtResource("1_2y458")
+texture = ExtResource("1_8qbgt")
 
-[node name="Spaceship" type="CharacterBody2D" parent="." unique_id=1209207780]
+[node name="MovingPlateform" type="CharacterBody2D" parent="." unique_id=1692313113]
 position = Vector2(159, 3)
 collision_layer = 3
-script = ExtResource("4_e2uun")
+script = ExtResource("2_8qbgt")
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Spaceship" unique_id=1857575502]
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlateform" unique_id=1857575502]
 position = Vector2(1057.2, 580.2525)
 scale = Vector2(0.20164946, 0.32311407)
-texture = ExtResource("5_h2tt1")
+texture = ExtResource("3_5n500")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Spaceship" unique_id=1325080560]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlateform" unique_id=1325080560]
 position = Vector2(1057.5, 581.5)
 shape = SubResource("RectangleShape2D_qmg6i")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=458666525]
 position = Vector2(-46, 633)
-script = ExtResource("1_crqwh")
+script = ExtResource("4_8qbgt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2124196506]
 position = Vector2(278, 184.25)
@@ -345,7 +345,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 [node name="SnowPlatform" type="Sprite2D" parent="Platform1" unique_id=1338336700]
 position = Vector2(25.466125, 0.9038701)
 scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("5_h2tt1")
+texture = ExtResource("3_5n500")
 
 [node name="Platform2" type="StaticBody2D" parent="." unique_id=1887742052]
 position = Vector2(849, 489)
@@ -362,7 +362,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 [node name="SnowPlatform" type="Sprite2D" parent="Platform2" unique_id=1273762309]
 position = Vector2(25.466125, 0.9038701)
 scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("5_h2tt1")
+texture = ExtResource("3_5n500")
 
 [node name="Platform3" type="StaticBody2D" parent="." unique_id=301090617]
 position = Vector2(859, 824.00006)
@@ -379,7 +379,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 [node name="SnowPlatform" type="Sprite2D" parent="Platform3" unique_id=1646318641]
 position = Vector2(25.466125, 0.9038701)
 scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("5_h2tt1")
+texture = ExtResource("3_5n500")
 
 [node name="Platform4" type="StaticBody2D" parent="." unique_id=778523284]
 position = Vector2(1534, 404)
@@ -396,7 +396,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 [node name="SnowPlatform" type="Sprite2D" parent="Platform4" unique_id=476081960]
 position = Vector2(25.466125, 0.9038701)
 scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("5_h2tt1")
+texture = ExtResource("3_5n500")
 
 [node name="Mur gauche" type="StaticBody2D" parent="." unique_id=1834972052]
 visible = false
@@ -439,7 +439,7 @@ debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
 [node name="Zone vide" type="Area2D" parent="." unique_id=2067291019]
 position = Vector2(4924, 1181.0001)
 scale = Vector2(497.22064, 24.832258)
-script = ExtResource("3_k6mny")
+script = ExtResource("9_uk732")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zone vide" unique_id=2056413787]
@@ -450,7 +450,7 @@ position = Vector2(4027, -641.00006)
 scale = Vector2(406.261, 24.832)
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("3_k6mny")
+script = ExtResource("9_uk732")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zone vide ciel" unique_id=1797438139]
@@ -462,7 +462,7 @@ scale = Vector2(1.0095253, 0.9650896)
 
 [node name="EnemyBase" type="CharacterBody2D" parent="enemy" unique_id=1060023454]
 position = Vector2(866, 837)
-script = ExtResource("8_k2o7d")
+script = ExtResource("10_lluun")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
 scale = Vector2(3.4850998, -1.0447582)
@@ -477,7 +477,7 @@ frame_progress = 0.27536234
 
 [node name="ZoneTueuse" type="Area2D" parent="enemy/EnemyBase" unique_id=556762821]
 position = Vector2(-1, -1)
-script = ExtResource("17_rh0iu")
+script = ExtResource("19_7b6au")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
 position = Vector2(0.7534447, -7.0614586)
@@ -488,9 +488,9 @@ shape = SubResource("CapsuleShape2D_qmg6i")
 position = Vector2(-11, 3)
 target_position = Vector2(0, 40)
 
-[connection signal="body_entered" from="Zone vide" to="Spaceship" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="enemy/EnemyBase" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide ciel" to="Spaceship" method="_on_zone_vide_ciel_body_entered"]
+[connection signal="body_entered" from="Zone vide" to="MovingPlateform" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
+[connection signal="body_entered" from="Zone vide ciel" to="MovingPlateform" method="_on_zone_vide_ciel_body_entered"]
 [connection signal="body_entered" from="enemy/EnemyBase/ZoneTueuse" to="enemy/EnemyBase/ZoneTueuse" method="_on_body_entered"]

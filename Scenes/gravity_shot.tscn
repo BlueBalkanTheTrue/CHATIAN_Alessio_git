@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://t5flg5ktd302"]
 
 [ext_resource type="Texture2D" uid="uid://dm3sr5q8yfjmo" path="res://Sprites/0011_projectileGravity.png" id="1_aquj7"]
-[ext_resource type="Script" uid="uid://dmaj7h44why1p" path="res://gravity_shot.gd" id="1_xdbdr"]
+[ext_resource type="Script" uid="uid://dmaj7h44why1p" path="res://Scripts/gravity_shot.gd" id="1_xdbdr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1eumj"]
 size = Vector2(12, 10)

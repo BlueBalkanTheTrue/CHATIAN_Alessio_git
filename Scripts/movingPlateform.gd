@@ -4,8 +4,8 @@ class_name moving_plateform
 @onready var sprite = $Sprite2D
 
 #La vitesse va définir qu'il va avancer de 80 pixel par déplacement.
-var vitesse = 80.0
-var direction = -1.0
+@export var vitesse = 80.0
+@export var direction = -1.0
 
 
 func _process(delta: float) -> void:

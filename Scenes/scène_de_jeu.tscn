@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="7_ev1r2"]
 [ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="8_tosxs"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://Scripts/zone_vide.gd" id="9_uk732"]
+[ext_resource type="AudioStream" uid="uid://ciamj2emi86ej" path="res://Sons/ChristmastIsThere.mp3" id="15_ja3bs"]
 [ext_resource type="Script" uid="uid://cl803sa58hvbv" path="res://Scripts/hud.gd" id="20_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/ennemi.tscn" id="p_ennemi"]
 [ext_resource type="PackedScene" path="res://Scenes/plateforme_neige.tscn" id="p_neige"]
@@ -448,6 +449,14 @@ theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_font_sizes/font_size = 40
 text = "Niveau terminé !"
 horizontal_alignment = 1
+
+[node name="Musique" type="AudioStreamPlayer2D" parent="." unique_id=39165493]
+position = Vector2(770, 545)
+scale = Vector2(10.680002, 10.160002)
+stream = ExtResource("15_ja3bs")
+volume_db = -10.0
+autoplay = true
+max_distance = 1000000.0
 
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cx5tc8dbvt5cq"
-path="res://.godot/imported/tilemap-backgrounds_packed.png-9f81397355079da2160222e78b315a07.ctex"
+uid="uid://b55qhq18kq5wn"
+path="res://.godot/imported/009_snowBackground - Menu.png-2b4430f13186c8f8ab462c51ce1c7a2f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/tilemap-backgrounds_packed.png"
-dest_files=["res://.godot/imported/tilemap-backgrounds_packed.png-9f81397355079da2160222e78b315a07.ctex"]
+source_file="res://Sprites/009_snowBackground - Menu.png"
+dest_files=["res://.godot/imported/009_snowBackground - Menu.png-2b4430f13186c8f8ab462c51ce1c7a2f.ctex"]
 
 [params]
 

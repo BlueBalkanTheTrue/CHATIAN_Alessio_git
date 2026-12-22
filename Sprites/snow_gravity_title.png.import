@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcd0ggai40d6n"
-path="res://.godot/imported/0001_Champignon1.png-9e63e0953cdc4d2fd24b1153ba9215f7.ctex"
+uid="uid://ded4iktf8q8xv"
+path="res://.godot/imported/snow_gravity_title.png-2682657877ece64d0277eb3ce9ecb820.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/0001_Champignon1.png"
-dest_files=["res://.godot/imported/0001_Champignon1.png-9e63e0953cdc4d2fd24b1153ba9215f7.ctex"]
+source_file="res://Sprites/snow_gravity_title.png"
+dest_files=["res://.godot/imported/snow_gravity_title.png-2682657877ece64d0277eb3ce9ecb820.ctex"]
 
 [params]
 

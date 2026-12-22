@@ -9,13 +9,13 @@
 [ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="7_ev1r2"]
 [ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="8_tosxs"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://Scripts/zone_vide.gd" id="9_uk732"]
+[ext_resource type="Texture2D" uid="uid://cir5m3wqwefb0" path="res://Sprites/1.png" id="14_rve2p"]
 [ext_resource type="AudioStream" uid="uid://ciamj2emi86ej" path="res://Sons/ChristmastIsThere.mp3" id="15_ja3bs"]
 [ext_resource type="AudioStream" uid="uid://b6o2e8pafb3jo" path="res://Sons/SciFiShotgun_01.wav" id="16_rve2p"]
 [ext_resource type="Script" uid="uid://cl803sa58hvbv" path="res://Scripts/hud.gd" id="20_hud"]
 [ext_resource type="PackedScene" path="res://Scenes/ennemi.tscn" id="p_ennemi"]
 [ext_resource type="PackedScene" path="res://Scenes/plateforme_neige.tscn" id="p_neige"]
 [ext_resource type="Script" uid="uid://c27pri6eb54dr" path="res://Scripts/arrivee.gd" id="s_arrivee"]
-[ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="t_vaisseau"]
 
 [sub_resource type="RectangleShape2D" id="forme_mobile"]
 size = Vector2(150, 36)
@@ -242,7 +242,7 @@ size = Vector2(268.9458, 24.713066)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00xqi"]
 
 [sub_resource type="RectangleShape2D" id="forme_arrivee"]
-size = Vector2(48, 64)
+size = Vector2(126, 64)
 
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
@@ -336,6 +336,7 @@ position_smoothing_enabled = true
 position = Vector2(239, 181)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=296368142]
+z_index = 1
 position = Vector2(278, 181)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_1eumj")
@@ -420,10 +421,12 @@ position = Vector2(4860, 628)
 script = ExtResource("s_arrivee")
 
 [node name="Sprite2D" type="Sprite2D" parent="Arrivee" unique_id=16535554]
-scale = Vector2(0.1109, 0.1109)
-texture = ExtResource("t_vaisseau")
+position = Vector2(5, -2)
+scale = Vector2(3.0515985, 2.550861)
+texture = ExtResource("14_rve2p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arrivee" unique_id=640938287]
+position = Vector2(22, 0)
 shape = SubResource("forme_arrivee")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=488005921]

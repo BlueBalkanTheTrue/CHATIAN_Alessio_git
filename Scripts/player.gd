@@ -42,7 +42,7 @@ var shot_fired := false
 # Décalage vertical du point de tir par rapport au centre du sprite
 # (sert à le retourner quand la gravité s'inverse)
 @onready var shoot_offset_y = shootingPoint.position.y - sprite.position.y
-@onready var son_tir: AudioStreamPlayer2D = $"../SonTir"
+@onready var son_tir: AudioStreamPlayer2D = $SonTir
 
 
 func _ready() -> void:

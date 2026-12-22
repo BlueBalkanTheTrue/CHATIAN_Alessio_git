@@ -342,6 +342,10 @@ sprite_frames = SubResource("SpriteFrames_1eumj")
 animation = &"shoot"
 autoplay = "idle"
 
+[node name="SonTir" type="AudioStreamPlayer2D" parent="Player" unique_id=691039319]
+position = Vector2(46, -633)
+stream = ExtResource("16_rve2p")
+
 [node name="Mur gauche" type="StaticBody2D" parent="." unique_id=1834972052]
 visible = false
 position = Vector2(-10.000015, 283)
@@ -457,10 +461,6 @@ scale = Vector2(10.680002, 10.160002)
 stream = ExtResource("15_ja3bs")
 volume_db = -10.0
 autoplay = true
-max_distance = 1000000.0
-
-[node name="SonTir" type="AudioStreamPlayer2D" parent="." unique_id=691039319]
-stream = ExtResource("16_rve2p")
 max_distance = 1000000.0
 
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]

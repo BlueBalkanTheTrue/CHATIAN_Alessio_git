@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://Scripts/ennemy.gd" id="10_lluun"]
+[ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://Scripts/zone_tueuse.gd" id="19_7b6au"]
+[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="11_dk1ri"]
+[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="12_dnhi2"]
+[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://Sprites/iceSlime003.png" id="13_h3u2j"]
+[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://Sprites/iceSlime004.png" id="14_6cm7v"]
+[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://Sprites/iceSlime005.png" id="15_rwxby"]
+[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://Sprites/iceSlime006.png" id="16_ex84e"]
+[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="17_filp1"]
+[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="18_u66v5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qmg6i"]
+radius = 9.686752
+height = 33.078857
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s3cyo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_dk1ri")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_dnhi2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_h3u2j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_6cm7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_rwxby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ex84e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_filp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_u66v5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="EnemyBase" type="CharacterBody2D"]
+script = ExtResource("10_lluun")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3.4850998, -1.0447582)
+shape = SubResource("CapsuleShape2D_qmg6i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.7345762, -23.604076)
+scale = Vector2(2.5, 2.5)
+sprite_frames = SubResource("SpriteFrames_s3cyo")
+autoplay = "default"
+frame_progress = 0.27536234
+
+[node name="ZoneTueuse" type="Area2D" parent="."]
+position = Vector2(-1, -1)
+script = ExtResource("19_7b6au")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZoneTueuse"]
+position = Vector2(0.7534447, -7.0614586)
+scale = Vector2(4.4994264, -1.6288643)
+shape = SubResource("CapsuleShape2D_qmg6i")
+
+[node name="FloorCheck" type="RayCast2D" parent="."]
+position = Vector2(-11, 3)
+target_position = Vector2(0, 40)
+
+[connection signal="body_entered" from="ZoneTueuse" to="ZoneTueuse" method="_on_body_entered"]

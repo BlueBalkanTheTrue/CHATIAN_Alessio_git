@@ -1,27 +1,23 @@
-extends CharacterBody2D
+extends AnimatableBody2D
 class_name moving_plateform
 
-@onready var sprite = $Sprite2D
+# Vitesse de la plateforme en pixels par seconde
+@export var vitesse := 80.0
+# Sens de départ : -1 = monte, 1 = descend
+@export var direction := -1.0
+# Distance maximale au-dessus et en dessous de la position de départ
+@export var amplitude := 120.0
 
-#La vitesse va définir qu'il va avancer de 80 pixel par déplacement.
-@export var vitesse = 80.0
-@export var direction = -1.0
+# Hauteur de départ, mémorisée au lancement
+@onready var depart_y := position.y
 
-
-func _process(delta: float) -> void:
-	# La plateform monte ou descend
+func _physics_process(delta: float) -> void:
+	# La plateforme monte ou descend
 	position.y += direction * vitesse * delta
-
-
-func _on_zone_vide_ciel_body_entered(body: Node2D) -> void:
-	if (body == self):
-		# La plateform redescend
+	
+	# Trop haut -> on redescend
+	if position.y <= depart_y - amplitude:
 		direction = 1.0
-		
-
-
-func _on_zone_vide_body_entered(body: Node2D) -> void:
-	if (body == self):
-		# La plateform remonte
+	# Trop bas -> on remonte
+	elif position.y >= depart_y + amplitude:
 		direction = -1.0
-		

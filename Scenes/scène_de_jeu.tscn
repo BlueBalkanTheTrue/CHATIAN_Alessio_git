@@ -9,20 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://detsgjlvuji1h" path="res://Sprites/robot_cannon_aim_sheet.png" id="7_ev1r2"]
 [ext_resource type="Texture2D" uid="uid://ctwlvbkvhdwi0" path="res://Sprites/0012_robotGravity1_front_walk_walk.png" id="8_tosxs"]
 [ext_resource type="Script" uid="uid://dive15rhcywdk" path="res://Scripts/zone_vide.gd" id="9_uk732"]
-[ext_resource type="Script" uid="uid://ctfwpgahwoxpw" path="res://Scripts/ennemy.gd" id="10_lluun"]
-[ext_resource type="Texture2D" uid="uid://dgn20yfkfjxbq" path="res://Sprites/iceSlime001.png" id="11_dk1ri"]
-[ext_resource type="Texture2D" uid="uid://d22ku3jx3eawv" path="res://Sprites/iceSlime002.png" id="12_dnhi2"]
-[ext_resource type="Texture2D" uid="uid://ctv4thiqs2iis" path="res://Sprites/iceSlime003.png" id="13_h3u2j"]
-[ext_resource type="Texture2D" uid="uid://bq6lb3wik2u6q" path="res://Sprites/iceSlime004.png" id="14_6cm7v"]
-[ext_resource type="Texture2D" uid="uid://dxmxthnspuavj" path="res://Sprites/iceSlime005.png" id="15_rwxby"]
-[ext_resource type="Texture2D" uid="uid://cdnwiwk4pgya6" path="res://Sprites/iceSlime006.png" id="16_ex84e"]
-[ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="17_filp1"]
-[ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="18_u66v5"]
-[ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://Scripts/zone_tueuse.gd" id="19_7b6au"]
 [ext_resource type="Script" uid="uid://cl803sa58hvbv" path="res://Scripts/hud.gd" id="20_hud"]
+[ext_resource type="PackedScene" path="res://Scenes/ennemi.tscn" id="p_ennemi"]
+[ext_resource type="PackedScene" path="res://Scenes/plateforme_neige.tscn" id="p_neige"]
+[ext_resource type="Script" uid="uid://c27pri6eb54dr" path="res://Scripts/arrivee.gd" id="s_arrivee"]
+[ext_resource type="Texture2D" uid="uid://bj07o37a7ncah" path="res://Sprites/spaceship.png" id="t_vaisseau"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg6i"]
-size = Vector2(149, 35)
+[sub_resource type="RectangleShape2D" id="forme_mobile"]
+size = Vector2(150, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5dpk2"]
 size = Vector2(31.653345, 46.21441)
@@ -234,52 +228,19 @@ animations = [{
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1eumj"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ksl6"]
-size = Vector2(268.9458, 24.713066)
-
 [sub_resource type="Gradient" id="Gradient_crqwh"]
 colors = PackedColorArray(0.6327876, 0, 0.21367183, 1, 0.6313726, 0, 0.21176471, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_s3cyo"]
 gradient = SubResource("Gradient_crqwh")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ksl6"]
+size = Vector2(268.9458, 24.713066)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_00xqi"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qmg6i"]
-radius = 9.686752
-height = 33.078857
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_s3cyo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_dk1ri")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_dnhi2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_h3u2j")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_6cm7v")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_rwxby")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_ex84e")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_filp1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_u66v5")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="RectangleShape2D" id="forme_arrivee"]
+size = Vector2(48, 64)
 
 [node name="scène de jeu" type="Node2D" unique_id=1977573018]
 
@@ -290,20 +251,67 @@ offset_right = 10212.0
 offset_bottom = 928.0
 texture = ExtResource("1_8qbgt")
 
-[node name="MovingPlateform" type="CharacterBody2D" parent="." unique_id=1692313113]
-position = Vector2(159, 3)
+[node name="Plateformes" type="Node2D" parent="." unique_id=792437474]
+
+[node name="Sol1" parent="Plateformes" unique_id=299011025 instance=ExtResource("p_neige")]
+position = Vector2(222, 866)
+
+[node name="Sol2" parent="Plateformes" unique_id=924968542 instance=ExtResource("p_neige")]
+position = Vector2(590, 866)
+scale = Vector2(1.5, 1)
+
+[node name="Sol3" parent="Plateformes" unique_id=917686401 instance=ExtResource("p_neige")]
+position = Vector2(950, 808)
+
+[node name="Sol4" parent="Plateformes" unique_id=1566623524 instance=ExtResource("p_neige")]
+position = Vector2(1480, 618)
+scale = Vector2(1.2, 1)
+
+[node name="Sol5" parent="Plateformes" unique_id=1571106559 instance=ExtResource("p_neige")]
+position = Vector2(1850, 618)
+
+[node name="Sol6" parent="Plateformes" unique_id=477459831 instance=ExtResource("p_neige")]
+position = Vector2(2650, 618)
+scale = Vector2(1.3, 1)
+
+[node name="Sol7" parent="Plateformes" unique_id=1702315135 instance=ExtResource("p_neige")]
+position = Vector2(3000, 558)
+
+[node name="Sol8" parent="Plateformes" unique_id=2094074197 instance=ExtResource("p_neige")]
+position = Vector2(3430, 558)
+scale = Vector2(2, 1)
+
+[node name="Sol9" parent="Plateformes" unique_id=622223170 instance=ExtResource("p_neige")]
+position = Vector2(4350, 618)
+scale = Vector2(1.5, 1)
+
+[node name="Sol10" parent="Plateformes" unique_id=1563585484 instance=ExtResource("p_neige")]
+position = Vector2(4780, 678)
+scale = Vector2(1.5, 1)
+
+[node name="Plafond1" parent="Plateformes" unique_id=1167078759 instance=ExtResource("p_neige")]
+position = Vector2(2200, 362)
+rotation = 3.1415927
+scale = Vector2(2, 1)
+
+[node name="Plafond2" parent="Plateformes" unique_id=1380021112 instance=ExtResource("p_neige")]
+position = Vector2(3930, 312)
+rotation = 3.1415927
+scale = Vector2(1.5, 1)
+
+[node name="MovingPlateform" type="AnimatableBody2D" parent="." unique_id=250563680]
+position = Vector2(1200, 718)
 collision_layer = 3
 script = ExtResource("2_8qbgt")
-metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="MovingPlateform" unique_id=1857575502]
-position = Vector2(1057.2, 580.2525)
-scale = Vector2(0.20164946, 0.32311407)
+[node name="Sprite2D" type="Sprite2D" parent="MovingPlateform" unique_id=1882814491]
+scale = Vector2(0.20353, 0.33962)
 texture = ExtResource("3_5n500")
+region_enabled = true
+region_rect = Rect2(118, 121, 737, 106)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlateform" unique_id=1325080560]
-position = Vector2(1057.5, 581.5)
-shape = SubResource("RectangleShape2D_qmg6i")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlateform" unique_id=497550393]
+shape = SubResource("forme_mobile")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=458666525]
 position = Vector2(-46, 633)
@@ -318,6 +326,7 @@ shape = SubResource("RectangleShape2D_5dpk2")
 position = Vector2(202, 206)
 limit_left = 0
 limit_top = -350
+limit_right = 5000
 limit_bottom = 900
 position_smoothing_enabled = true
 
@@ -330,74 +339,6 @@ scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_1eumj")
 animation = &"shoot"
 autoplay = "idle"
-
-[node name="Platform1" type="StaticBody2D" parent="." unique_id=362960727]
-position = Vector2(200, 832)
-scale = Vector2(0.9424291, 37.61604)
-physics_material_override = SubResource("PhysicsMaterial_1eumj")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=995805805]
-position = Vector2(23.858093, 0.930995)
-scale = Vector2(1, 0.04219282)
-shape = SubResource("RectangleShape2D_8ksl6")
-debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
-
-[node name="SnowPlatform" type="Sprite2D" parent="Platform1" unique_id=1338336700]
-position = Vector2(25.466125, 0.9038701)
-scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("3_5n500")
-
-[node name="Platform2" type="StaticBody2D" parent="." unique_id=1887742052]
-position = Vector2(849, 489)
-scale = Vector2(0.9424291, 37.61604)
-physics_material_override = SubResource("PhysicsMaterial_1eumj")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1889169904]
-position = Vector2(23.858093, 0.930995)
-scale = Vector2(1, 0.04219282)
-shape = SubResource("RectangleShape2D_8ksl6")
-debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
-
-[node name="SnowPlatform" type="Sprite2D" parent="Platform2" unique_id=1273762309]
-position = Vector2(25.466125, 0.9038701)
-scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("3_5n500")
-
-[node name="Platform3" type="StaticBody2D" parent="." unique_id=301090617]
-position = Vector2(859, 824.00006)
-scale = Vector2(0.9424291, 37.61604)
-physics_material_override = SubResource("PhysicsMaterial_1eumj")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=442445297]
-position = Vector2(23.858093, 0.930995)
-scale = Vector2(1, 0.04219282)
-shape = SubResource("RectangleShape2D_8ksl6")
-debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
-
-[node name="SnowPlatform" type="Sprite2D" parent="Platform3" unique_id=1646318641]
-position = Vector2(25.466125, 0.9038701)
-scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("3_5n500")
-
-[node name="Platform4" type="StaticBody2D" parent="." unique_id=778523284]
-position = Vector2(1534, 404)
-scale = Vector2(0.9424291, 37.61604)
-physics_material_override = SubResource("PhysicsMaterial_1eumj")
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4" unique_id=1454669423]
-position = Vector2(23.858093, 0.930995)
-scale = Vector2(1, 0.04219282)
-shape = SubResource("RectangleShape2D_8ksl6")
-debug_color = Color(1.92523e-07, 0.59267026, 0.7431871, 0.41960785)
-
-[node name="SnowPlatform" type="Sprite2D" parent="Platform4" unique_id=476081960]
-position = Vector2(25.466125, 0.9038701)
-scale = Vector2(0.3992753, 0.01)
-texture = ExtResource("3_5n500")
 
 [node name="Mur gauche" type="StaticBody2D" parent="." unique_id=1834972052]
 visible = false
@@ -457,37 +398,27 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zone vide ciel" unique_id=1797438139]
 shape = SubResource("RectangleShape2D_00xqi")
 
-[node name="enemy" type="Node2D" parent="." unique_id=1254346419]
-position = Vector2(-5, 2)
-scale = Vector2(1.0095253, 0.9650896)
+[node name="Ennemis" type="Node2D" parent="." unique_id=968188583]
 
-[node name="EnemyBase" type="CharacterBody2D" parent="enemy" unique_id=1060023454]
-position = Vector2(866, 837)
-script = ExtResource("10_lluun")
+[node name="Ennemi1" parent="Ennemis" unique_id=1695896518 instance=ExtResource("p_ennemi")]
+position = Vector2(640, 830)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase" unique_id=1715427964]
-scale = Vector2(3.4850998, -1.0447582)
-shape = SubResource("CapsuleShape2D_qmg6i")
+[node name="Ennemi2" parent="Ennemis" unique_id=1406105347 instance=ExtResource("p_ennemi")]
+position = Vector2(2700, 582)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="enemy/EnemyBase" unique_id=1871191136]
-position = Vector2(1.7345762, -23.604076)
-scale = Vector2(2.5, 2.5)
-sprite_frames = SubResource("SpriteFrames_s3cyo")
-autoplay = "default"
-frame_progress = 0.27536234
+[node name="Ennemi3" parent="Ennemis" unique_id=1720148818 instance=ExtResource("p_ennemi")]
+position = Vector2(3450, 522)
 
-[node name="ZoneTueuse" type="Area2D" parent="enemy/EnemyBase" unique_id=556762821]
-position = Vector2(-1, -1)
-script = ExtResource("19_7b6au")
+[node name="Arrivee" type="Area2D" parent="." unique_id=468526137]
+position = Vector2(4860, 628)
+script = ExtResource("s_arrivee")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy/EnemyBase/ZoneTueuse" unique_id=1458003506]
-position = Vector2(0.7534447, -7.0614586)
-scale = Vector2(4.4994264, -1.6288643)
-shape = SubResource("CapsuleShape2D_qmg6i")
+[node name="Sprite2D" type="Sprite2D" parent="Arrivee" unique_id=16535554]
+scale = Vector2(0.1109, 0.1109)
+texture = ExtResource("t_vaisseau")
 
-[node name="FloorCheck" type="RayCast2D" parent="enemy/EnemyBase" unique_id=1480107578]
-position = Vector2(-11, 3)
-target_position = Vector2(0, 40)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrivee" unique_id=640938287]
+shape = SubResource("forme_arrivee")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=488005921]
 script = ExtResource("20_hud")
@@ -502,9 +433,21 @@ theme_override_colors/font_shadow_color = Color(0.75686276, 0.42352942, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Gravité : normale"
 
-[connection signal="body_entered" from="Zone vide" to="MovingPlateform" method="_on_zone_vide_body_entered"]
+[node name="Victoire" type="Label" parent="HUD" unique_id=1394694423]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -30.0
+offset_right = 200.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_font_sizes/font_size = 40
+text = "Niveau terminé !"
+horizontal_alignment = 1
+
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide" to="enemy/EnemyBase" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide ciel" to="MovingPlateform" method="_on_zone_vide_ciel_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="enemy/EnemyBase/ZoneTueuse" to="enemy/EnemyBase/ZoneTueuse" method="_on_body_entered"]

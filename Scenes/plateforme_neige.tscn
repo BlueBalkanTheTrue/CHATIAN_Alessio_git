@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://ces8jc5tb8cmv" path="res://Sprites/snowPlatform.png" id="3_5n500"]
+
+[sub_resource type="RectangleShape2D" id="forme"]
+size = Vector2(256, 36)
+
+[node name="PlateformeNeige" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.34735, 0.33962)
+texture = ExtResource("3_5n500")
+region_enabled = true
+region_rect = Rect2(118, 121, 737, 106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("forme")

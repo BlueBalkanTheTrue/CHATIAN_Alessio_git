@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://xyq36x2ain1m" path="res://Sprites/iceSlime007.png" id="17_filp1"]
 [ext_resource type="Texture2D" uid="uid://bg53bgdesvsox" path="res://Sprites/iceSlime008.png" id="18_u66v5"]
 [ext_resource type="Script" uid="uid://cus4uwpachrmn" path="res://Scripts/zone_tueuse.gd" id="19_7b6au"]
+[ext_resource type="Script" uid="uid://cl803sa58hvbv" path="res://Scripts/hud.gd" id="20_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qmg6i"]
 size = Vector2(149, 35)
@@ -488,9 +489,22 @@ shape = SubResource("CapsuleShape2D_qmg6i")
 position = Vector2(-11, 3)
 target_position = Vector2(0, 40)
 
+[node name="HUD" type="CanvasLayer" parent="." unique_id=488005921]
+script = ExtResource("20_hud")
+
+[node name="Label" type="Label" parent="HUD" unique_id=1080790711]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 316.0
+offset_bottom = 48.0
+theme_override_colors/font_color = Color(1, 1, 0.20392157, 1)
+theme_override_colors/font_shadow_color = Color(0.75686276, 0.42352942, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Gravité : normale"
+
+[connection signal="body_entered" from="Zone vide" to="MovingPlateform" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide" to="enemy/EnemyBase" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide" to="MovingPlateform" method="_on_zone_vide_body_entered"]
-[connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="Zone vide ciel" to="MovingPlateform" method="_on_zone_vide_ciel_body_entered"]
+[connection signal="body_entered" from="Zone vide ciel" to="Player" method="_on_zone_vide_body_entered"]
 [connection signal="body_entered" from="enemy/EnemyBase/ZoneTueuse" to="enemy/EnemyBase/ZoneTueuse" method="_on_body_entered"]
